@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <!-- start-->
+
+    <title>eERP</title>
+    <meta http-equiv="content-language" content="en" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
+    <link href="css/styles.css?{sid}" rel="stylesheet" type="text/css" media="screen" />
+    <link href="css/table.css?{sid}" rel="stylesheet" type="text/css" media="screen" />
+    <link rel="stylesheet" type="text/css" media="screen" href="js/library/jquery-ui-1.13.2.custom/jquery-ui.min.css" />
+
+    {css}
+    <link
+        href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,200italic,300italic,400italic,600italic,700italic,900italic'
+        rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://appsforoffice.microsoft.com/fabric/1.0/fabric.min.css">
+    <link rel="stylesheet" href="https://appsforoffice.microsoft.com/fabric/1.0/fabric.components.min.css">
+
+
+
+
+    <!--<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css?{sid}" />-->
+    <link rel="stylesheet" type="text/css" media="screen" href="themes/ui.multiselect.css?{sid}" />
+
+
+    <!--<link rel="stylesheet" href="css/jqModal.css" type="text/css" />-->
+    <!--<link rel="stylesheet" href="css/jquery.multiselect.css" type="text/css" />-->
+
+
+    <script type="text/javascript" src="js/library/jquery-3.6.4.min.js?{sid}"></script>
+    <!--<script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>-->
+    <script type="text/javascript" src="js/library/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="js/library/jquery.multiselect.min.js"></script>
+
+
+    <!--<script src="js/jquery.jqGrid.min.js?{sid}" type="text/javascript"></script>-->
+    <!-- <script src="js/ui.multiselect.js?{sid}" type="text/javascript"></script> -->
+    <!-- <script src="plugins/jquery.tablednd.js?{sid}" type="text/javascript"></script> -->
+    <script src="js/library/jquery.contextmenu.js?{sid}" type="text/javascript"></script>
+
+    <script type="text/javascript" src="js/library/jquery-ui-timepicker-addon.min.js"></script>
+
+    <script type="text/javascript" src="js/library/daterangepicker.jQuery.js"></script>
+
+    <!--<script type="text/javascript" src="js/jqModal.js-"></script>-->
+
+    <script type="text/javascript" src="js/library/jquery.pageslide.min.js?{sid}"></script>
+
+    <script src="js/i18n/jquery-ui-timepicker-ro.js?{sid}" type="text/javascript"></script>
+    <script src="js/library/jqGrid-master/dist/i18n/min/grid.locale-ro.js?{sid}" type="text/javascript"></script>
+
+    <script type="text/javascript" src="start.js?{sid}"></script>
+
+    <link href="css/toastr.css" rel="stylesheet" />
+    <script src="js/library/toastr.min.js"></script>
+
+    <!-- Latest compiled and minified JavaScript -->
+    <!--<script src="http://jquery-ui-bootstrap.github.io/jquery-ui-bootstrap/assets/css/bootstrap.min.css"></script>-->
+
+
+    <link type="text/css" rel="stylesheet" href="css/jquery.alerts.css?{sid}" />
+    <link rel="stylesheet" href="css/jquery-ui-timepicker-addon.css" type="text/css" />
+    <link rel="stylesheet" href="css/ui.daterangepicker.css" type="text/css" />
+
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.10.0/css/ui.jqgrid.css">
+    <script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/i18n/grid.locale-ro.js"></script>
+    <script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/jquery.jqgrid.min.js"></script>
+
+
+    <!--
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/free-jqgrid@4.11.0/css/ui.jqgrid.min.css">
+<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.11.0/js/jquery.jqgrid.min.js"></script>
+-->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/i18n/ro.js"
+        integrity="sha256-oLsIzIZQGT7HZqhJ8DXqoiP1JE4OnSQPRBAMWXhvdSM=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.full.min.js"
+        integrity="sha256-FJuLxhiJiX+5Qgs0c2JYLIyJ5i0o4ccg6DQ6zgitCYY=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"
+        integrity="sha256-xJOZHfpxLR/uhh1BwYFS5fhmOAdIRQaiOul5F/b7v3s=" crossorigin="anonymous" />
+    <script>
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "progressBar": true,
+            "positionClass": "toast-top-left",
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div id="wrap">
+
+
+        <div id="content">
+
+
+            <!-- <div id="status">
+<img src='{avatar}'  style="padding:0; border-radius: 50%;" alt="Base64 encoded image" width="30" height="30"/>
+</div> -->
+            <div id="status">
+                Utilizator: {username},<b><a href="{logout}" title="Sign Out?">EXIT</a></b>
+            </div>
+
+            <div id="company" class="ui-state-highlight ui-corner-all" style=""> Firma: {company} </div>
+
+            <div id="logos"><img src="Images/{logo}"></div>
+            {hmenu}
+            <div id="main"></div>
+
+            {form}
+
+        </div> <!-- content -->
+
+    </div> <!-- wrap -->
+
+
+
+    <div style="display: none" id="lui_list" class="ui-widget-overlay jqgrid-overlay"></div>
+
+    <div style="display: none" id="d_form"></div>
+
+
+    <div id="loading" class="loading-step">
+        <H2>Loading ...</H2>
+    </div>
+
+    <div id="save" class="loading-step"><br />
+        <H1>Saving ...</H1>
+    </div>
+
+
+    <script>
+        // cheange for company
+        $('#comp').change(function () {
+            var scomp = $(this).val();
+            changeCompany(scomp);
+        });
+
+        // hide clear search toolgar
+        jQuery.extend(jQuery.jgrid.defaults, {
+            cmTemplate: {
+                searchoptions: {
+                    clearSearch: false
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
