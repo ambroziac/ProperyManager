@@ -35,7 +35,7 @@ function openmoduleAnimat(sphp){
 
 
 function openmodule(sphp){
- //   alert(""+sphp);
+   alert(""+sphp);
      $("#load_list").show(); $("#load_list").css("z-index", 1000);
                       $("#loading").dialog({ modal: true , dialogClass: 'no-close loading-step'});
                      $("#loading").dialog( "enable" );
@@ -53,15 +53,15 @@ function openmodule(sphp){
 
 
 
-function changeCompany(vvar){
-   // alert("cucu"+vvar);
- sphp="start.php";
- $.post(sphp , {t:11, comp:vvar}, function(data) {  
-    $('#main').html("Company changed");
-            location.reload();
-     });     
+// function changeCompany(vvar){
+//    // alert("cucu"+vvar);
+//  sphp="start.php";
+//  $.post(sphp , {t:11, comp:vvar}, function(data) {  
+//     $('#main').html("Company changed");
+//             location.reload();
+//      });     
      
-}
+// }
 
 
 

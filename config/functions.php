@@ -43,32 +43,35 @@ function get_ip_address() {
 function get_tpl( $tpl ) {
 
     global $tpl_path;
+    // $tpl_ret = $tpl_path . '/' . $tpl;
     $tpl_ret =  $tpl;
-    $fh = fopen( $tpl_ret, 'r' ) or die( "Can't open file" );
+    $fh = fopen( $tpl_ret, 'r' ) or die( "Can't open file".$tpl_ret);
     $tpl_r = fread( $fh, filesize( $tpl_ret ) );
     fclose( $fh );
     saveForm();
     return ( $tpl_r );
 }
 
-function saveForm() {
+function saveForm() { 
     global $_SESSION;
     $currentFile = $_SERVER[ 'SCRIPT_NAME' ];
     $parts = Explode( '/', $currentFile );
-    $currentFile = $parts[ count( $parts ) - 1 ];
-    $nosaveform = array( 'start', 'main.' );
-
+    $currentFile = $parts[ count( $parts ) - 2 ];
+    $nosaveform = array( 'start','LLM', 'main.' );
     if ( in_array( substr( $currentFile, 0, 5 ), $nosaveform ) ) {
+    
 
     } else {
+            // die("save".$currentFile);
+
         $_SESSION[ 'form' ] = $currentFile;
         saveSession();
     }
 }
 
 function islogin() {
-    global $_REQUEST, $_SESSION;
-    $rez = 0;
+    global $_REQUEST,$_SESSION;
+      $rez = 0;
     if ( isset( $_SESSION[ 'userid' ] ) ) {
         if ( $_SESSION[ 'userid' ]>0 ) {
             $rez = 1;
@@ -98,9 +101,7 @@ function readSession() {
     $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
     mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
     $iduser = $_SESSION[ 'userid' ];
-    if ( !is_numeric( $iduser ) ) {
-        die( 'Fatal Error' );
-    }
+    if (!is_numeric($iduser)) {die("Fatal Error");}
     $SQL = "select session from llm_session where id_user=$iduser";
     $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
     if ( mysqli_num_rows( $result ) == 0 ) {
@@ -125,7 +126,7 @@ function getstampdatetime() {
 
 //get template associated in menu_items table
 
-function get_tpl_db( $stpl ) {
+function get_tpl_db( $stpl ) { 
     global $dbhost, $dbuser_ro, $dbpassword_ro, $database, $titleTmp, $urlactions, $urlactionsNew;
     $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
     mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
@@ -151,6 +152,36 @@ function get_tpl_db( $stpl ) {
 
     return $ltpl;
 }
+
+function get_tpl_module( $stpl ) { 
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database, $titleTmp, $urlactions, $urlactionsNew;
+    $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
+    mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
+    $SQL = "SELECT * from llm_menu_items where php='$stpl' limit 0,1 ";
+    $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
+    while ( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
+        $smodule = $row[ 'php' ];
+        $ltitlu = $row[ 'titlu' ];
+        $ldesc = $row[ 'desc' ];
+        $idmenu = $row[ 'id' ];
+    }
+    mysqli_close( $db );
+    $ltpl = get_tpl( "module.htm" );
+
+    $ltpl = str_replace( '{title}', $titleTmp, $ltpl );
+    $ltpl = str_replace( '{titlu}', $ltitlu, $ltpl );
+    $ltpl = str_replace( '{desc}', $ldesc, $ltpl );
+    $ltpl = str_replace( '{idmenu}', $idmenu, $ltpl );
+    $ltpl = str_replace( '{utlactions}', $urlactions, $ltpl );
+    $ltpl = str_replace( '{utlactions2}', $urlactionsNew, $ltpl );
+    $ltpl = str_replace( '{urlphp}', $smodule, $ltpl );
+    
+    $ltpl = str_replace( '{rights}', $urlactions, $ltpl );
+
+    return $ltpl;
+}
+
+
 
 function get_tpl_db_auto() {
     global $userid, $ERPclient, $ERPversion, $supportEmail;
@@ -183,6 +214,39 @@ function get_tpl_db_auto() {
 
     return $ltpl_local;
 }
+
+function get_tpl_module_auto() {
+    global $userid, $ERPclient, $ERPversion, $supportEmail;
+    // check my ip
+    if ( !getAccess() ) {
+        echo 'Accesul la aceasta aplicatie este restrictionat<br/> Daca sunteti indreptatiti sa folositi aplicatia trimiteti email la it@stepone.ro  ' . get_ip_address();
+        // send a message with the ip and other informations
+        $sbody = '<b>IP:</b> ' . get_ip_address();
+        $sbody .= '<br><b>Host:</b> ' . GetHostByName( $REMOTE_ADDR );
+        $sbody .= '<br><b>Computer name:</b> ' . gethostbyaddr( $_SERVER[ 'REMOTE_ADDR' ] );
+        $sbody .= '<br><b>User name:</b> ' . getUserName( $_SESSION[ 'userid' ] );
+        // error_reporting( E_ALL );
+        //ini_set( 'display_errors', '1' );
+        //echo $sbody;
+        // sendERPEmail( $supportEmail, 'IMPORTANT Error on login', $sbody );
+
+        die;
+    }
+
+    $currentFile = $_SERVER[ 'SCRIPT_NAME' ];
+    $parts = Explode( '/', $currentFile );
+    $currentFile = $parts[ count( $parts ) - 2 ];
+    $ltpl_local = get_tpl_module( $currentFile );
+
+    $ltpl_local = str_replace( '{client}', $ERPclient, $ltpl_local );
+    $ltpl_local = str_replace( '{ver}', $ERPversion, $ltpl_local );
+    $sid = session_id();
+    $ltpl_local = str_replace( '{sid}', $sid, $ltpl_local );
+    $ltpl_local = str_replace( '{userid}', $userid, $ltpl_local );
+
+    return $ltpl_local;
+}
+
 
 // firewall checks
 

@@ -182,7 +182,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 <h1 class = 'text-center login-title'>
 </h1>
 <div class = 'account-wall'>
-<img class = 'profile-img' src = 'https://www.group-alfa.ro/static/img/logo.png'
+<img class = 'profile-img' src = '<?php echo $sLogo ?>'
 alt = ''>
 <?php echo $sError;
 ?>

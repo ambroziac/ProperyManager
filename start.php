@@ -65,6 +65,7 @@ if ($t == 0) {
     //daca este logat
     // pun in main
     // echo $ltpl_master;
+    // echo gen_menu_h() ; die();
     $ltpl_master = str_replace("{main}", gen_home_screen(), $ltpl_master);
     $ltpl_master = str_replace("{logout}", $logoutlink, $ltpl_master);
 
@@ -74,20 +75,23 @@ if ($t == 0) {
     // $ltpl_master = str_replace("{avatar}", get_avatar(), $ltpl_master);
     $ltpl_master = str_replace("{hmenu}", gen_menu_h(), $ltpl_master);
     // $ltpl_master = str_replace("{company}", get_company(), $ltpl_master);
-    // $ltpl_master = str_replace("{logo}", get_logo($_SESSION['id_company']) , $ltpl_master);
+    $ltpl_master = str_replace("{logo}", $sLogo , $ltpl_master);
     // $ltpl_master = str_replace("{css}", $lcss , $ltpl_master);
-    echo $ltpl_master;
-die("dsd");
-print "<pre>"; print_r($_SESSION); die;
+
+    
+//     echo $ltpl_master;
+// die("dsd");
+// print "<pre>"; print_r($_SESSION); die;
     
    if(isset($_SESSION['form'])) {
-        // incarc pagina  
+    // reload the last module
 //        $cumce="<script> jquery(\"#main\").load( \"".$_SESSION['form']."\" sphp+\"?erp=1\", function() {
 //        
 //    });</script>";
 //               $cumce="<script> jquery(\"#main\").load( \"".$_SESSION['form']."?erp=1\", function() {  });</script>";
 //         
-        $cumce="<script> openmodule('". trim( $_SESSION['form'])."') ;</script>";
+        $cumce="<script> openmodule('modules/". trim( $_SESSION['form'])."/module.php') ;</script>";
+   
         $ltpl_master = str_replace("{form}",$cumce, $ltpl_master);
         
     }
@@ -117,41 +121,6 @@ print "<pre>"; print_r($_SESSION); die;
 
 
 
-
-// login
-if ($t == 5) {
-    if (isset($_REQUEST['usr'])) {$usr=$_REQUEST['usr'];} else {$usr ='-';}
-    if (isset($_REQUEST['pass'])) {$pass=$_REQUEST['pass'];} else {$pass ='-';}
-    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .mysqli_error($db));
-    // select the database
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
-    // select pt datele totale
-$usr= mysqli_real_escape_string($db,$usr);
-$pass= mysqli_real_escape_string($db,$pass);
-    $SQL = "SELECT * from utilizatori where inactiv=0 and del=0 and nume='$usr' and parola='$pass' ";
-    //echo $SQL; die;
-    $result = mysqli_query($db,$SQL) or die("Couldn t execute query." . mysqli_error($db));
-    // tiparit header
- $rez='no';
- if(!isset($_SESSION)) { session_start();}
-        while ($row = mysqli_fetch_array($result, mysqli_BOTH)) {
-            $_SESSION['login'] = 1;
-            $_SESSION['usr'] = $row['Nume'];
-            $_SESSION['grp'] = $row['grup_id'];
-            $_SESSION['userid']=$row['ID'];
-            
-                    $rez ="<p> User </p><p id='lblusr'>". $row['Nume']."</p><a href=\"login.php?t=1\">Logout</a>";
-            //    $rez =  "<p id='lblusr'>User ". $_SESSION['usr']."</p>";
-            
-         } //while
-//echo "</tbody></table></div></div>";
-    // return the formated data
-    //echo $json->encode($responce);
-mysqli_close($db);
-echo $rez;
-    
-}
-    
     
 //menu left
 if ($t == 2) {
@@ -208,125 +177,6 @@ icons_usermenu();
                
 return ($menu);
 }
-
-
-function gen_menu_left(){
-   $iduser=$_SESSION['userid'] ;
-    global $dbhost, $dbuser_ro, $dbpassword_ro,$database,$titleTmp;
-
-/**
-     *     if (isAdmin($iduser)==1) {
-     *         $SQL = "SELECT * from menu_home where del=0 and idmenucat>0 order by idmenucat ASC ";
-     *     } else {
-     *         $SQL = "SELECT * from q_user_menu where idmenucat>0 and id_user=$iduser order by pos, titlu ASC ";
-     *     }   
-     */    
-    $SQL = "SELECT * from llm_q_user_menu where idmenucat>0 and id_user=$iduser order by id ASC ";
-    
-    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .         mysqli_error($db));
-    // select the database
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
-    
-    $result = mysqli_query($db,$SQL) or die("Couldn t execute query." . mysqli_error($db));
-$icat=0;
-$rez='';
-$rezt='';
-$icount=0;
-$lastmenu='';
-        while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
-  if ($icat!=$row['idmenucat']){
-    if (strlen($rezt)>0)      
-            {
-                $rez=$rez.'<li class="subitems"><a href="#" title="'.$lastmenu.'">'.$lastmenu.'</a><ul id="submenu">'.$rezt.'</ul></li>';
-                $icount++;
-            }
-      $rezt='';
-    $lastmenu=$row['meniu'];
-    $icat=$row['idmenucat'];
-    
-    }
-    {
-   //     $rezt=$rezt. '<li><a href="#" title="Edit Matches">'.$row['meniu'].'</a></li>';
-    $rezt=$rezt.'<li  class="li_menu"><a onclick="return openmodule(\''.$row['php'].'\');" href="#" > '.$row['titlu'].'</a></li>';
-        
-    }
-    
-  
-   
-    $icount++;  
-  
-
-}
-
-if (strlen($rezt)>0){
-                $rez=$rez.'<li class="subitems"><a href="#" title="'.$lastmenu.'">'.$lastmenu.'</a><ul id="submenu">'.$rezt.'</ul></li>';
-
-//      $rez=$rez.'<li><a href="#" title="Dashboard">'.$lastmenu.'</a><ul>'.$rezt.'</ul></li>';
-//    $rez='<ul class="items">'.$rez.'</ul>';
-   
-}
-
-$stt= '<SCRIPT>
-	$(function() {
-		$( "#accordion" ).accordion();
-	});
-    
-'."
-function initMenu() {
-$('#menu ul').hide();
-
-$('#menu li a').click(
-        function() {
-                    var checkElement = $(this).next();
-                    if((checkElement.is('ul')) && (checkElement.is(':visible'))) {
-                        return false;
-                    }
-            if((checkElement.is('ul')) && (!checkElement.is(':visible'))) {
-                $('#menu ul:visible').slideUp('normal');
-                checkElement.slideDown('normal');
-                $('li.active').removeClass('active');
-                $(this).parent().addClass('active');
-                return false;
-            }
-                    
-        }
-    );
-
-//$('#menu ul:first').show();
-
-$('#submenu li a').click(
-        function() {
-            
-            $('li.select').removeClass('select');
-            $(this).parent().addClass('select');
-                    var checkElement = $(this).next();
-                    if((checkElement.is('ul')) && (checkElement.is(':visible'))) {
-                        return false;
-                    }
-            if((checkElement.is('ul')) && (!checkElement.is(':visible'))) {
-                $('#menu ul:visible').slideUp('normal');
-                checkElement.slideDown('normal');
-                $('li.active').removeClass('active');
-                checkElement.addClass('active');
-                return false;
-            }
-                    
-        }
-    );
-
-    
-}
-$(document).ready(function() {initMenu();});"    
-.'	</SCRIPT>
-';
-//$stt.= "<div id='accordion'> <h3><a href='#'>HOME</a></h3> $rez</div>";
-
-$stt.= "<ul id='menu' class='items'>$rez</ul>";
-
-mysqli_close($db);
-return ($stt);
-}    
-
 
 
 // generate favorites menu
@@ -428,13 +278,6 @@ function gen_menu_h(){
    $iduser=$_SESSION['userid'] ;
     global $dbhost, $dbuser_ro, $dbpassword_ro,$database,$titleTmp;
 
-
-    //   if (isAdmin($iduser)==1) {
-    //       $SQL = "SELECT * from menu_home where del=0 and idmenucat>0 order by idmenucat,tip ASC ";
-    //   } else {
-    //       $SQL = "SELECT * from q_user_menu where idmenucat>0 and id_user=$iduser order by idmenucat,tip ASC ";
-    //   }   
- 
       $SQL = "SELECT * from llm_q_menu_user_group where idmenucat>0 and id_user=$iduser order by  idmenucat ASC ,tip  ASC, id ASC ";
     
 //echo $SQL; die;
@@ -479,7 +322,7 @@ $ltip=-1;
                  $ltip=-1;
     }
     
-    $reztt=$reztt.'<li><a onclick="return openmodule(\''.$row['php'].'\');" href="#" > '.$row['titlu'].'</a></li>';
+    $reztt=$reztt.'<li><a onclick="return openmodule(\'modules/'.$row['php'].'/module.php\');" href="#" > '.$row['titlu'].'</a></li>';
    
     
     $ltip=$row["tip"];

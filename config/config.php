@@ -4,6 +4,9 @@
  * @copyright 2024
  */
 
+
+         error_reporting( E_ALL );
+        ini_set( 'display_errors', '1' );
 // die('qoq');
 //namespace ERP;
 ini_set('display_errors', 'On');
@@ -27,9 +30,10 @@ ini_set('display_errors', '0');
 
 // common functions
 include("functions.php");
-
+include("dbfunctions.php");
+include("jqgridfunctions.php");
 // clean the input
- array_walk_recursive($_REQUEST,'clean_array');
+//  array_walk_recursive($_REQUEST,'clean_array');
 
 if (isset($_REQUEST['PHPSESSID'])) {
     unset($_REQUEST['PHPSESSID']);
@@ -67,11 +71,12 @@ if (strpos(curPageURL(), "/dev/") !== false) {
 // die('qoq');
 
 $bDebug = 0;
-$urlactions = 'autocomplete_actions.php';
+$urlactions = 'actions.php';
 $urlactionsNew = 'autocomplete_actions2.php';
 $startpage = 'start.php';
 $LoginPage = "lgn.php";
 $logoutlink = 'start.php?t=1';
+$sLogo='https://www.group-alfa.ro/static/img/logo.png';
 // $logoutlink = 'disconnect.php';
 
 
