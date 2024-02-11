@@ -1093,7 +1093,7 @@ function GridexportExcel($id) {
     OpenWindow.document.close();
 }
 
-function GridexportExcel2($id) {
+function GridexportExcel2($id) { 
 
     var keys = [], ii = 0, rows = "";
     var ids = $id.getDataIDs();  // Get All IDs
