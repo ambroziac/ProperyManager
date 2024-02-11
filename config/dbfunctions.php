@@ -166,4 +166,79 @@ function writeLog($stable, $ssql) {
     return $rez;
 //    echo 'log'."\n";
 }
+
+
+
+
+function insert_update_fld($table, $data, $fld = 'id') {
+    global $dbhost, $dbuser, $dbpassword, $database;
+    $lsqlI = build_sql_insert_fld($table, $data, $fld);
+    $lsqlU = build_sql_update_fld($table, $data, $fld);
+    $lsqlS = build_sql_select_fld($table, $data, $fld);
+    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+    $r = '';
+    if ($data['id'] != '') {
+        $result = mysqli_query($db,$lsqlS);
+        if (!$result) {
+            header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+            die;
+        }
+        //if (mysqli_affected_rows()==0) {
+        if (mysqli_num_rows($result) == 0) {
+            $result = mysqli_query($db,$lsqlI);
+            writeLog($table, $lsqlI);
+            $r = 'I';
+            //echo $lsqlI;
+        } else {
+            $result = mysqli_query($db,$lsqlU);
+            if (!$result) {
+                header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+                die;
+            }
+            writeLog($table, $lsqlU);
+            $r = 'U';
+        }
+    } else {
+        $result = mysqli_query($db,$lsqlI);
+        if (!$result) {
+            header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+            die;
+        }
+        writeLog($table, $lsqlI);
+        $r = 'I';
+    }
+//echo $lsqlS."||".$lsqlI."||".$lsqlU."||".$data['id'];
+    mysqli_close($db);
+    return ("{success: $r}");
+}
+
+function build_sql_insert_fld($table, $data, $fld) {
+    unset($data['t']);
+    unset($data['oper']);
+    unset($data['id']);
+    unset($data[$fld]);
+
+
+    $key = array_keys($data);
+    $val = array_values($data);
+    $sql = "INSERT INTO $table (`" . implode('`, `', $key) . "`) "
+            . "VALUES ('" . implode("', '", $val) . "')";
+    // extrag ' for last id'
+    $sql = str_replace("'LAST_INSERT_ID()'", "LAST_INSERT_ID()", $sql);
+    $sql = str_replace("'NULL'", "NULL", $sql);
+
+    return($sql);
+}
+
+function build_sql_update_fld($table, $data, $fld) {
+    $where = "$fld='" . $data[$fld] . "'";
+    unset($data['id']);
+    return (build_sql_update($table, $data, $where));
+}
+
+function build_sql_select_fld($table, $data, $fld = 'id') {
+    return ("select id from $table where $fld='" . $data[$fld] . "'");
+}
+
 ?>

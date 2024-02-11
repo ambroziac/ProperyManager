@@ -106,17 +106,6 @@ jQuery("#list").jqGrid('navGrid','#panel',{del:true,add:true,edit:true, view:tru
 
 
 
-jQuery("#vandute").change( 
-function() { 
-     iradio= $("input[@name='vandute']:checked").val() ;
-    alert( surl+"&vandut="+iradio);
-     
-  jQuery("#list").jqGrid('setGridParam',{url: surl+"&vandut="+iradio});
-// jQuery("#list").jqGrid('setCaption',"Situatie Restante  Perioada "+datas+" >> "+datae+" tip="+tip+" categ="+raport+" moneda="+moneda);
-  //jQuery("#list").jqGrid('setCaption',"Situatie Restante "+tip.toUpperCase()+" Perioada "+datas+" >> "+datae);
-  jQuery("#list").trigger("unloadGrid");
-  jQuery("#list").trigger("reloadGrid");     
- });
 
 
 function booleanformatter (cellvalue, options, rowObject)
@@ -126,45 +115,4 @@ function booleanformatter (cellvalue, options, rowObject)
     
 return str
 }
-
-function loadpicture(loc,url,tip) {
-    $(loc).html('No Image!!!');
-        var img = $("<img  width='100%'/>").attr('src', url)
-            .load(function(response, status, xhr) {
-             
-                  if (status == "error") {
-                    $(loc).html('broken image!');
-                } else {
-                    $(loc).html(img);
-                    $("#print-"+tip).html(  '<span>  <a class="action_print" href="'+url+'">Print image</a> </span>') ;
-                    $('a.action_print').button({  icons: {    primary: "ui-icon-print"  }}).bind('click', PrintIt);
-                }
-            });
-
-
-}
-
-
-function getImg(tip,nr){
-    
- $.post('camioane.php', {t:33, nr: nr, tip:tip}, function(data) {  
-    //alert(data);
-
-    loadpicture("#img-"+tip,data,tip);
-     });
- 
- return 'ok';
-  }
-
- function PrintIt() {
-			var win = window.open('', 'Image', 'resizable=yes,...');
-			if (win.document) {
-				win.document.writeln('<img src="'+ $(this).attr('href') +'" alt="image" />');
-				win.document.close();
-				win.focus();
-				win.print();
-			}
- 
-			return false;
-		}
 
