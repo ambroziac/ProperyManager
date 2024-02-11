@@ -66,6 +66,8 @@ if ($t == 0) {
     // pun in main
     // echo $ltpl_master;
     // echo gen_menu_h() ; die();
+
+    // die(gen_menu_vt());
     $ltpl_master = str_replace("{main}", gen_home_screen(), $ltpl_master);
     $ltpl_master = str_replace("{logout}", $logoutlink, $ltpl_master);
 
@@ -74,9 +76,12 @@ if ($t == 0) {
     $ltpl_master = str_replace("{username}", gen_userName(), $ltpl_master);
     // $ltpl_master = str_replace("{avatar}", get_avatar(), $ltpl_master);
     $ltpl_master = str_replace("{hmenu}", gen_menu_h(), $ltpl_master);
+    $ltpl_master = str_replace("{vtmenu}", gen_menu_vt(), $ltpl_master);
     // $ltpl_master = str_replace("{company}", get_company(), $ltpl_master);
     $ltpl_master = str_replace("{logo}", $sLogo , $ltpl_master);
     // $ltpl_master = str_replace("{css}", $lcss , $ltpl_master);
+   
+    $ltpl_master = str_replace("{copyright}", $sCopyright , $ltpl_master);
 
     
 //     echo $ltpl_master;
@@ -399,4 +404,125 @@ mysqli_close($db);
 return ($stt);
 }  
 
+
+
+function gen_menu_vt(){
+    $iduser=$_SESSION['userid'] ;
+     global $dbhost, $dbuser_ro, $dbpassword_ro,$database,$titleTmp;
+ 
+       $SQL = "SELECT * from llm_q_menu_user_group where idmenucat>0 and id_user=$iduser order by  idmenucat ASC ,tip  ASC, id ASC ";
+     
+ //echo $SQL; die;
+     
+     $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .
+         mysqli_error($db));
+     // select the database
+     mysqli_select_db($db,$database) or die("Error conecting to db.");
+     
+     $result = mysqli_query($db,$SQL) or die("Couldn t execute query." . mysqli_error($db));
+ $icat=0;
+ $rez='';
+ $rezt='';
+ $icount=0;
+ $lastmenu='';
+ $ltip=-1;
+         while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
+         if (($row["tip"]!=$ltip) or ($icat!=$row['idmenucat'])){
+             if ($ltip==-1){
+               $reztt='';
+             }
+             else {
+                 if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'.$reztt.'';  }
+                 if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
+                    <h6 class="collapse-header">Other Pages:</h6>'.$reztt.'';  }
+                
+                 $reztt='';
+             }
+         }
+
+   if ($icat!=$row['idmenucat']){
+     if (strlen($rezt)>0)      
+             {
+                //main menu
+                $rez=$rez.  '
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                aria-expanded="true" aria-controls="collapsePages">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>'.$lastmenu.'</span>
+           
+                
+            </a>
+            
+            </div>
+            </div>';
+
+                // $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
+                //  $rez=$rez.  '  <li class="main-nav-item"> <a href="#" class="main-nav-tab">'.$lastmenu.'</a><div class="main-nav-dd">'.$rezt.'</div></li>';
+ 
+                 $icount++;
+      
+             $rezt='';
+             }
+             
+             $lastmenu=$row['meniu'];
+             $icat=$row['idmenucat'];
+                  $ltip=-1;
+     }
+     //submenu
+     $reztt=$reztt.'<a class="collapse-item"  onclick="return openmodule(\'modules/'.$row['php'].'/module.php\');" href="#" > '.$row['titlu'].'</a>';
+    
+     
+     $ltip=$row["tip"];
+     $icat=$row['idmenucat'];
+     $lastmenu=$row['meniu'];
+    
+     $icount++;  
+   
+ 
+ }
+ 
+ 
+ 
+ if (strlen($reztt)>0){
+    if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'.$reztt.'';  }
+    if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
+       <h6 class="collapse-header">Other Pages:</h6>'.$reztt.'';  }
+             }
+ if (strlen($rezt)>0){
+ 
+             //    $rez=$rez.'<li class="subitems"><a href="#" title="'.$lastmenu.'">'.$lastmenu.'</a><ul id="submenu">'.$rezt.'</ul></li>';
+            //     $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
+                //  $rez=$rez.  '<a class="collapse-item" href="#" class="main-nav-tab">'.$lastmenu.'</a>'.$rezt.'';
+                 $rez=$rez.  '
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                aria-expanded="true" aria-controls="collapsePages">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>'.$lastmenu.'</span></a>
+                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                '.$rezt.'
+            </div>
+            </div>';
+ 
+ //      $rez=$rez.'<li><a href="#" title="Dashboard">'.$lastmenu.'</a><ul>'.$rezt.'</ul></li>';
+ //    $rez='<ul class="items">'.$rez.'</ul>';
+    
+ }
+ 
+//  $stt= '        <script type="text/javascript">
+//          </script>';
+ //$stt.= "<div id='accordion'> <h3><a href='#'>HOME</a></h3> $rez</div>";
+ 
+ $stt= $rez; 
+//  .'   
+//     <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+//  <div class="bg-white py-2 collapse-inner rounded">
+// '.$stt.'</div>
+// </div>';
+ 
+ //echo $rez; die; <a onclick="return openmodule('dash.php');" href="#">
+ //die;
+ mysqli_close($db);
+ return ($stt);
+ }  
 ?>

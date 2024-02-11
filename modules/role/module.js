@@ -32,7 +32,6 @@ jQuery("#list").jqGrid({
 	loadonce:false,
    	mtype: "GET",
 	gridview: true,
-    caption: "Nomenclator - Roluri",
     hidegrid:false,
     subGrid: true,
 	subGridRowExpanded: function(subgrid_id, row_id) {

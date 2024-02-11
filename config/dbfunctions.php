@@ -241,4 +241,18 @@ function build_sql_select_fld($table, $data, $fld = 'id') {
     return ("select id from $table where $fld='" . $data[$fld] . "'");
 }
 
+function build_sql_whereLike($data) {
+    $cols = array();
+    foreach ($data as $key => $val) {
+        if ((substr($key, 0, 3) == 'id_') or ( substr($key, 0, 4) == 'data') or ( strpos($key, "total") !== false ) or ( strpos($key, "suma") !== false )) {
+            $cols[] = "$key = '$val'";
+        } else {
+            $vv = "%" . trim($val) . "%";
+            $cols[] = "$key like \"" . $vv . "\"";
+        }
+    }
+    $sql = implode(' and ', $cols);
+
+    return($sql);
+}
 ?>

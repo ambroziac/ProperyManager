@@ -69,7 +69,7 @@ if ( $t == 1 ) {
 
         //connect
         if ( !$sidx ) $sidx = 1;
-        $db = mysqli_connect( $dbhost, $dbuser, $dbpassword )
+        $db = mysqli_connect( $dbhost,$dbuser_ro, $dbpassword_ro)
         or die( 'Connection Error: ' . mysqli_error( $db ) );
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 

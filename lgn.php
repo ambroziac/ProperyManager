@@ -28,7 +28,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
         $usr = '-';
     }
     if ( isset( $_REQUEST[ 'pass' ] ) ) {
-        $pass = strtolower( $_REQUEST[ 'pass' ] );
+        $pass = trim(strtolower( $_REQUEST[ 'pass' ] ));
     } else {
         $pass = '-';
     }
@@ -41,7 +41,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
         die( 'Database connection failed: ' . $conn->connect_error );
     }
     $usr = $conn->real_escape_string( $usr );
-    $pass = $conn->real_escape_string( $pass );
+    $pass = $pass ;
 
     if ( !( strlen( trim( $usr ) )>3 and strlen( trim( $pass ) ) >3 ) ) {
         $sError = 'password too short' ;
