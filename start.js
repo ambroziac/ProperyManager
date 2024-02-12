@@ -34,7 +34,7 @@ function openmoduleAnimat(sphp){
 }
 
 
-function openmodule(sphp){
+function openmodule(sphp,sfort=0){
    alert(""+sphp);
      $("#load_list").show(); $("#load_list").css("z-index", 1000);
                       $("#loading").dialog({ modal: true , dialogClass: 'no-close loading-step'});
@@ -44,9 +44,22 @@ function openmodule(sphp){
     
  $.post(""+sphp+"?erp=1", {}, function(data) {  
             $('#main').html(data);
-        //alert('gata');
+        // alert('gata');
           $("#load_list").hide('slow');
            $("#loading").dialog( "close" );
+          //  $('.nav-item').attr("aria-expanded","false");
+          // alert($('.nav-item').attr("aria-aria-controls")) ;
+          // $('.nav-link').attr("aria-expanded","false");
+          // $('.nav-link').trigger("click");
+          // $('navbar-nav').find('.nav-link').trigger("click");
+          // $('[aria-expanded=true]').addClass("collapsed").attr("aria-expanded","false");
+          // $('[aria-expanded=true]').trigger("click");
+         if (sfort==0) {
+          $('.sidebar').find('[aria-expanded=true]').trigger("click");
+         }  
+          
+
+           
      });     
      
 }

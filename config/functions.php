@@ -41,10 +41,12 @@ function get_ip_address() {
 }
 
 function get_tpl( $tpl ) {
-
-    global $tpl_path;
-    // $tpl_ret = $tpl_path . '/' . $tpl;
+    global $tpl_path,$defaultModuleTemplate;
     $tpl_ret =  $tpl;
+    if (file_exists($tpl_ret) === false) { 
+        $tpl_ret=$defaultModuleTemplate.$tpl_ret;
+
+    }
     $fh = fopen( $tpl_ret, 'r' ) or die( "Can't open file".$tpl_ret);
     $tpl_r = fread( $fh, filesize( $tpl_ret ) );
     fclose( $fh );

@@ -95,7 +95,7 @@ if ($t == 0) {
 //    });</script>";
 //               $cumce="<script> jquery(\"#main\").load( \"".$_SESSION['form']."?erp=1\", function() {  });</script>";
 //         
-        $cumce="<script> openmodule('modules/". trim( $_SESSION['form'])."/module.php') ;</script>";
+        $cumce="<script> openmodule('modules/". trim( $_SESSION['form'])."/module.php',1) ;</script>";
    
         $ltpl_master = str_replace("{form}",$cumce, $ltpl_master);
         
@@ -432,9 +432,9 @@ function gen_menu_vt(){
                $reztt='';
              }
              else {
-                 if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'.$reztt.'';  }
+                 if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'."\r\n".$reztt.'';  }
                  if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
-                    <h6 class="collapse-header">Other Pages:</h6>'.$reztt.'';  }
+                    <h6 class="collapse-header">Other Pages:</h6>'."\r\n".$reztt.'';  }
                 
                  $reztt='';
              }
@@ -444,19 +444,19 @@ function gen_menu_vt(){
      if (strlen($rezt)>0)      
              {
                 //main menu
-                $rez=$rez.  '
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
-                aria-expanded="true" aria-controls="collapsePages">
-                <i class="fas fa-fw fa-cog"></i>
-                <span>'.$lastmenu.'</span>
-           
-                
-            </a>
-            
-            </div>
-            </div>';
-
-                // $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
+                $rez=$rez.  ' 
+                <li class="nav-item">
+                       <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages'. $icount.'"
+                       aria-expanded="true" aria-controls="collapsePages'. $icount.'">
+                       <i class="fas fa-fw fa-cog"></i>
+                       <span>'.$lastmenu.'</span></a>
+                       <div id="collapsePages'. $icount.'" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                           <div class="bg-white py-2 collapse-inner rounded">
+                       '."\r\n".$rezt.'
+                           </div>
+                       </div>
+               </li>';
+                       // $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
                 //  $rez=$rez.  '  <li class="main-nav-item"> <a href="#" class="main-nav-tab">'.$lastmenu.'</a><div class="main-nav-dd">'.$rezt.'</div></li>';
  
                  $icount++;
@@ -469,7 +469,7 @@ function gen_menu_vt(){
                   $ltip=-1;
      }
      //submenu
-     $reztt=$reztt.'<a class="collapse-item"  onclick="return openmodule(\'modules/'.$row['php'].'/module.php\');" href="#" > '.$row['titlu'].'</a>';
+     $reztt=$reztt.'<a class="collapse-item"  onclick="return openmodule(\'modules/'.$row['php'].'/module.php\');" href="#" > '.$row['titlu'].'</a>'."\r\n";
     
      
      $ltip=$row["tip"];
@@ -484,25 +484,27 @@ function gen_menu_vt(){
  
  
  if (strlen($reztt)>0){
-    if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'.$reztt.'';  }
+    if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'."\r\n".$reztt.'';  }
     if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
-       <h6 class="collapse-header">Other Pages:</h6>'.$reztt.'';  }
+       <h6 class="collapse-header">Other Pages:</h6>'."\r\n".$reztt.'';  }
              }
  if (strlen($rezt)>0){
  
              //    $rez=$rez.'<li class="subitems"><a href="#" title="'.$lastmenu.'">'.$lastmenu.'</a><ul id="submenu">'.$rezt.'</ul></li>';
             //     $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
                 //  $rez=$rez.  '<a class="collapse-item" href="#" class="main-nav-tab">'.$lastmenu.'</a>'.$rezt.'';
-                 $rez=$rez.  '
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
-                aria-expanded="true" aria-controls="collapsePages">
-                <i class="fas fa-fw fa-cog"></i>
-                <span>'.$lastmenu.'</span></a>
-                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
-                '.$rezt.'
-            </div>
-            </div>';
+                $rez=$rez.  ' 
+                <li class="nav-item">
+                       <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages'. $icount.'"
+                       aria-expanded="true" aria-controls="collapsePages'. $icount.'">
+                       <i class="fas fa-fw fa-cog"></i>
+                       <span>'.$lastmenu.'</span></a>
+                       <div id="collapsePages'. $icount.'" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                           <div class="bg-white py-2 collapse-inner rounded">
+                       '."\r\n".$rezt.'
+                           </div>
+                       </div>
+               </li>';
  
  //      $rez=$rez.'<li><a href="#" title="Dashboard">'.$lastmenu.'</a><ul>'.$rezt.'</ul></li>';
  //    $rez='<ul class="items">'.$rez.'</ul>';

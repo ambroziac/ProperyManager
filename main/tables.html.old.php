@@ -22,7 +22,9 @@
 
     <!-- Custom styles for this page -->
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
-
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 </head>
 
 <body id="page-top">
@@ -59,6 +61,41 @@
                 Interface
             </div>
 
+
+            <li class="nav-item">
+                       <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                       aria-expanded="true" aria-controls="collapsePages">
+                       <i class="fas fa-fw fa-cog"></i>
+                       <span>Admin</span></a>
+                       <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                           <div class="bg-white py-2 collapse-inner rounded">
+                       
+<h6 class="collapse-header">Date:</h6>
+<a class="collapse-item"  onclick="return openmodule('modules/userRoles/module.php');" href="#" >  Users/Roles</a>
+<a class="collapse-item"  onclick="return openmodule('modules/role/module.php');" href="#" > Roles RBAC</a>
+
+                           </div>
+                       </div>
+               </li> 
+         <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                aria-expanded="true" aria-controls="collapsePages">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>Lists</span></a>
+                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                
+<h6 class="collapse-header">Date:</h6>
+<a class="collapse-item"  onclick="return openmodule('modules/currencies/module.php');" href="#" >  Currencies</a>
+<a class="collapse-item"  onclick="return openmodule('modules/companies/module.php');" href="#" >  Companies</a>
+<a class="collapse-item"  onclick="return openmodule('modules/list_expense/module.php');" href="#" >  Expense types</a>
+
+                    </div>
+                </div>
+        </li>
+
+
+
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
@@ -94,6 +131,8 @@
                 </div>
             </li>
 
+
+            
             <!-- Divider -->
             <hr class="sidebar-divider">
 

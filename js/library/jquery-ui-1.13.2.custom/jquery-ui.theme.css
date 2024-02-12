@@ -8,7 +8,7 @@
  *
  * http://api.jqueryui.com/category/theming/
  *
- * To view and modify this theme, visit http://jqueryui.com/themeroller/?scope=&folderName=flick&cornerRadiusShadow=0px&offsetLeftShadow=-4px&offsetTopShadow=-4px&thicknessShadow=4px&opacityShadow=60&bgImgOpacityShadow=0&bgTextureShadow=flat&bgColorShadow=aaaaaa&opacityOverlay=80&bgImgOpacityOverlay=0&bgTextureOverlay=flat&bgColorOverlay=eeeeee&iconColorError=ff0084&fcError=222222&borderColorError=ff0084&bgImgOpacityError=55&bgTextureError=flat&bgColorError=ffffff&iconColorHighlight=0073ea&fcHighlight=444444&borderColorHighlight=cccccc&bgImgOpacityHighlight=55&bgTextureHighlight=flat&bgColorHighlight=ffffff&iconColorActive=454545&fcActive=ff0084&borderColorActive=dddddd&bgImgOpacityActive=65&bgTextureActive=glass&bgColorActive=ffffff&iconColorHover=ffffff&fcHover=ffffff&borderColorHover=0073ea&bgImgOpacityHover=25&bgTextureHover=highlight_soft&bgColorHover=0073ea&iconColorDefault=666666&fcDefault=0073ea&borderColorDefault=dddddd&bgImgOpacityDefault=100&bgTextureDefault=highlight_soft&bgColorDefault=f6f6f6&iconColorContent=ff0084&fcContent=444444&borderColorContent=dddddd&bgImgOpacityContent=75&bgTextureContent=flat&bgColorContent=ffffff&iconColorHeader=0073ea&fcHeader=444444&borderColorHeader=dddddd&bgImgOpacityHeader=50&bgTextureHeader=highlight_soft&bgColorHeader=dddddd&cornerRadius=2px&fsDefault=1.1em&fwDefault=bold&ffDefault=Helvetica%2CArial%2Csans-serif
+ * To view and modify this theme, visit http://jqueryui.com/themeroller/?scope=&folderName=custom-theme&bgImgOpacityError=55&bgImgOpacityHighlight=55&bgImgOpacityActive=65&bgImgOpacityHover=25&bgImgOpacityDefault=100&bgImgOpacityContent=75&bgImgOpacityHeader=50&cornerRadiusShadow=0px&offsetLeftShadow=-4px&offsetTopShadow=-4px&thicknessShadow=4px&opacityShadow=60&bgImgOpacityShadow=0&bgTextureShadow=flat&bgColorShadow=%23aaaaaa&opacityOverlay=80&bgImgOpacityOverlay=0&bgTextureOverlay=flat&bgColorOverlay=%23eeeeee&iconColorError=%23ff0084&fcError=%23222222&borderColorError=%23ff0084&bgTextureError=flat&bgColorError=%23ffffff&iconColorHighlight=%230073ea&fcHighlight=%23444444&borderColorHighlight=%23cccccc&bgTextureHighlight=flat&bgColorHighlight=%235fd51d&iconColorActive=%23454545&fcActive=%23ff0084&borderColorActive=%23dddddd&bgTextureActive=flat&bgColorActive=%23ffffff&iconColorHover=%23ffffff&fcHover=%23ffffff&borderColorHover=%230073ea&bgTextureHover=flat&bgColorHover=%230073ea&iconColorDefault=%23666666&fcDefault=%230073ea&borderColorDefault=%23dddddd&bgTextureDefault=flat&bgColorDefault=%23f6f6f6&iconColorContent=%23ff0084&fcContent=%23444444&borderColorContent=%23dddddd&bgTextureContent=flat&bgColorContent=%23ffffff&iconColorHeader=%230073ea&fcHeader=%23444444&borderColorHeader=%23dddddd&bgTextureHeader=flat&bgColorHeader=%23dddddd&cornerRadius=2px&fwDefault=bold&fsDefault=1.1em&ffDefault=Helvetica%2CArial%2Csans-serif
  */
 
 
@@ -41,7 +41,7 @@
 }
 .ui-widget-header {
 	border: 1px solid #dddddd;
-	background: #dddddd url("images/ui-bg_highlight-soft_50_dddddd_1x100.png") 50% 50% repeat-x;
+	background: #dddddd;
 	color: #444444;
 	font-weight: bold;
 }
@@ -61,7 +61,7 @@ works properly when clicked or hovered */
 html .ui-button.ui-state-disabled:hover,
 html .ui-button.ui-state-disabled:active {
 	border: 1px solid #dddddd;
-	background: #f6f6f6 url("images/ui-bg_highlight-soft_100_f6f6f6_1x100.png") 50% 50% repeat-x;
+	background: #f6f6f6;
 	font-weight: bold;
 	color: #0073ea;
 }
@@ -84,7 +84,7 @@ a:visited.ui-button,
 .ui-button:hover,
 .ui-button:focus {
 	border: 1px solid #0073ea;
-	background: #0073ea url("images/ui-bg_highlight-soft_25_0073ea_1x100.png") 50% 50% repeat-x;
+	background: #0073ea;
 	font-weight: bold;
 	color: #ffffff;
 }
@@ -112,7 +112,7 @@ a.ui-button:active,
 .ui-button:active,
 .ui-button.ui-state-active:hover {
 	border: 1px solid #dddddd;
-	background: #ffffff url("images/ui-bg_glass_65_ffffff_1x400.png") 50% 50% repeat-x;
+	background: #ffffff;
 	font-weight: bold;
 	color: #ff0084;
 }
@@ -134,12 +134,12 @@ a.ui-button:active,
 .ui-widget-content .ui-state-highlight,
 .ui-widget-header .ui-state-highlight {
 	border: 1px solid #cccccc;
-	background: #ffffff;
+	background: #5fd51d;
 	color: #444444;
 }
 .ui-state-checked {
 	border: 1px solid #cccccc;
-	background: #ffffff;
+	background: #5fd51d;
 }
 .ui-state-highlight a,
 .ui-widget-content .ui-state-highlight a,

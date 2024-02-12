@@ -17,8 +17,7 @@
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
 
-    <!-- Custom styles for this template -->
-    <link href="main/css/sb-admin-2.min.css" rel="stylesheet">
+  
 
     <!-- Custom styles for this page -->
     <!-- <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet"> -->
@@ -57,9 +56,8 @@
           
 
             <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
                 {vtmenu}
-            </li>
+            
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
@@ -225,12 +223,27 @@
     </div>
 
     <!-- Bootstrap core JavaScript-->
-    <!-- <script src="test/vendor/jquery/jquery.min.js"></script> -->
     <script type="text/javascript" src="js/library/jquery-3.6.4.min.js?{sid}"></script>
+    <script type="text/javascript" src="main/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <link href="css/styles.css?{sid}" rel="stylesheet">
+    <link href="main/css/home-main.css?{sid}" rel="stylesheet">
+
+    <link type="text/css" rel="stylesheet" href="css/jquery.alerts.css?{sid}" />
+    <link rel="stylesheet" href="css/jquery-ui-timepicker-addon.css" type="text/css" />
+    <link rel="stylesheet" href="css/ui.daterangepicker.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="js/library/jquery-ui-1.13.2.custom/jquery-ui.min.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="js/library/jqGrid-master/css/ui.jqgrid.min.css" />
+
+   
     <!--<script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>-->
     <script type="text/javascript" src="js/library/jquery-ui-1.13.2.custom/jquery-ui.min.js"></script>
     <script type="text/javascript" src="js/library/jquery.multiselect.min.js"></script>
-    <script src="main/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    
+    <script type="text/javascript" src="js/library/jqGrid-master/dist/jquery.jqgrid.min.js?{sid}"></script>
+    <script type="text/javascript" src="js/library/jqGrid-master/dist/plugins/ui.multiselect.js?{sid}" ></script>
+
+    
     <script src="js/library/jquery.contextmenu.js?{sid}" type="text/javascript"></script>
 
     <script type="text/javascript" src="js/library/jquery-ui-timepicker-addon.min.js"></script>
@@ -241,28 +254,14 @@
     <script src="js/i18n/jquery-ui-timepicker-ro.js?{sid}" type="text/javascript"></script>
     <script src="js/library/jqGrid-master/dist/i18n/min/grid.locale-ro.js?{sid}" type="text/javascript"></script>
 
-    <link type="text/css" rel="stylesheet" href="css/jquery.alerts.css?{sid}" />
-    <link rel="stylesheet" href="css/jquery-ui-timepicker-addon.css" type="text/css" />
-    <link rel="stylesheet" href="css/ui.daterangepicker.css" type="text/css" />
-
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.10.0/css/ui.jqgrid.css">
-    <script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/i18n/grid.locale-ro.js"></script>
-    <script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/jquery.jqgrid.min.js"></script>
-    <!-- Core plugin JavaScript-->
-    <script src="main/vendor/jquery-easing/jquery.easing.min.js"></script>
-    <link rel="stylesheet" type="text/css" media="screen" href="js/library/jquery-ui-1.13.2.custom/jquery-ui.min.css" />
+     <script src="main/vendor/jquery-easing/jquery.easing.min.js"></script>
 
     <!-- Custom scripts for all pages-->
-    <script src="main/js/sb-admin-2.min.js"></script>
+    <script src="main/js/home-main.js?{sid}"></script>
     <script type="text/javascript" src="start.js?{sid}"></script>
-
-    <!-- Page level plugins -->
-    <!-- <script src="vendor/datatables/jquery.dataTables.min.js"></script>
-    <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script> -->
-
-    <!-- Page level custom scripts -->
-    <!-- <script src="js/demo/datatables-demo.js"></script> -->
-    div style="display: none" id="lui_list" class="ui-widget-overlay jqgrid-overlay"></div>
+  
+  
+    <div style="display: none" id="lui_list" class="ui-widget-overlay jqgrid-overlay"></div>
 
     <div style="display: none" id="d_form"></div>
 
@@ -276,7 +275,7 @@
     </div>
 
 
-    <script>
+    <!-- <script>
         // cheange for company
         $('#comp').change(function () {
             var scomp = $(this).val();
@@ -291,7 +290,7 @@
                 }
             }
         });
-    </script>
+    </script> -->
    {form}
 </body>
 

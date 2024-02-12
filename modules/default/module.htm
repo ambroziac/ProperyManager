@@ -4,26 +4,31 @@
     var urlactions='{utlactions}';
     var user_rights='{rights}';
     arights=user_rights.split('-');
+    //alert(arights);
 </script>
 <h1 class="h3 mb-2 text-gray-800">{title}</h1>
-
-<div class="card shadow mb-4">
-    <p class="mb-4">
-        <strong>Filters:</strong>
+<p class="mb-4">
+    <strong>Filters:</strong>
 
         <select id="del">
-            <option selected="selected" value="1">only Active</option>
-            <option value="2">only Deleted</option>
-            <option value="3">All</option>
+          <option selected="selected" value="1">only Active</option>
+          <option value="2">only Deleted</option>
+          <option value="3">All</option>
         </select>
         <input type="button" id="afisare" value="Afisare" src="#" />
-    </p>
-    <table id="list"></table>
-    <div id="panel"></div>
+</p>
+<div class="card shadow mb-4">
+   
+<table id="list"></table>
+<div id="panel"></div>
 </div>
 <script src="js/common.js?{sid}" type="text/javascript"> </script>
 
 <script src="modules/{urlphp}/module.js?{sid}" type="text/javascript"> </script>
+
+
+
+
 
 
 

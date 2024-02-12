@@ -78,6 +78,7 @@ $LoginPage = "lgn.php";
 $logoutlink = 'start.php?t=1';
 $sLogo='https://www.group-alfa.ro/static/img/logo.png';
 $sCopyright="Copyright &copy; InfoData 2024";
+$defaultModuleTemplate="../default/";
 // $logoutlink = 'disconnect.php';
 
 
