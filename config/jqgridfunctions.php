@@ -6,9 +6,9 @@
 */
 
 function getCombo( $ssql, $sid = 'id', $snume = 'nume', $idname = '' ) {
-    global $dbhost, $dbuser, $dbpassword, $database;
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
 
-    $db = mysqli_connect( $dbhost, $dbuser, $dbpassword ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
+    $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
     mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
     $result = mysqli_query( $db, $ssql ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );

@@ -1,9 +1,11 @@
 // We use a document ready jquery function.
 var lastsel;
 var mid;
-//var surl='nom_captractor.php?t=1';
 var surl=urlphp+'?t=1';
 
+create_filter_Lable($("#filters")); 
+create_filter_del($("#filters")); 
+create_filter_Button($("#filters")); 
 
 jQuery("#list").jqGrid({
     url:surl,
@@ -21,9 +23,6 @@ jQuery("#list").jqGrid({
     scroll:1, loadonce:false,// aci trece in modu de imi place mie fara paginare
    rowNum:400,
     viewrecords: true,
-//    rowList:[10,20,30],
-      //viewrecords defines the view the total records from the query in the pager
-    //bar. The related tag is: records in xml or json definitions.
     viewrecords: true,
    sortorder: "asc",
     sortname: 'id',
@@ -32,7 +31,7 @@ jQuery("#list").jqGrid({
 	gridview: true,
     shrinkToFit: false,
     hidegrid:false
-
+ 
 });
 
 
@@ -53,16 +52,6 @@ function booleanformatter (cellvalue, options, rowObject)
     
 return str
 }
-
-jQuery("#afisare").button({
-  icons: {
-    primary: "ui-icon-refresh"
-  }
-}).click(function(e) {
-    e.preventDefault();  //stop the browser from following
-    onchange();
-});
-
 
 function onchange() {
       //var tip = $("input[name='del']:checked").val();

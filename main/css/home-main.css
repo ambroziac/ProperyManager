@@ -11280,3 +11280,9 @@ footer.sticky-footer .copyright {
 body.sidebar-toggled footer.sticky-footer {
   width: 100%;
 }
+
+
+
+.ui-jqdialog-content .FormElement {
+  width: 90% !important;
+}

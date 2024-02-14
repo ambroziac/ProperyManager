@@ -432,10 +432,7 @@ function gen_menu_vt(){
                $reztt='';
              }
              else {
-                 if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'."\r\n".$reztt.'';  }
-                 if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
-                    <h6 class="collapse-header">Other Pages:</h6>'."\r\n".$reztt.'';  }
-                
+                $rezt.='<h6 class="collapse-header">'.$ltip.'</h6>'."\r\n".$reztt.'';  
                  $reztt='';
              }
          }
@@ -456,8 +453,6 @@ function gen_menu_vt(){
                            </div>
                        </div>
                </li>';
-                       // $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
-                //  $rez=$rez.  '  <li class="main-nav-item"> <a href="#" class="main-nav-tab">'.$lastmenu.'</a><div class="main-nav-dd">'.$rezt.'</div></li>';
  
                  $icount++;
       
@@ -484,15 +479,10 @@ function gen_menu_vt(){
  
  
  if (strlen($reztt)>0){
-    if ($ltip==0) {$rezt.='<h6 class="collapse-header">Date:</h6>'."\r\n".$reztt.'';  }
-    if ($ltip==1) {$rezt.='<div class="collapse-divider"></div>
-       <h6 class="collapse-header">Other Pages:</h6>'."\r\n".$reztt.'';  }
-             }
+    $rezt.='<h6 class="collapse-header">'.$ltip.'</h6>'."\r\n".$reztt.'';  
+}
  if (strlen($rezt)>0){
  
-             //    $rez=$rez.'<li class="subitems"><a href="#" title="'.$lastmenu.'">'.$lastmenu.'</a><ul id="submenu">'.$rezt.'</ul></li>';
-            //     $rez=$rez.'<li><span>'.$lastmenu.'</span><div class="ldd_submenu">'.$rezt."</div></li>";
-                //  $rez=$rez.  '<a class="collapse-item" href="#" class="main-nav-tab">'.$lastmenu.'</a>'.$rezt.'';
                 $rez=$rez.  ' 
                 <li class="nav-item">
                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages'. $icount.'"
@@ -506,24 +496,10 @@ function gen_menu_vt(){
                        </div>
                </li>';
  
- //      $rez=$rez.'<li><a href="#" title="Dashboard">'.$lastmenu.'</a><ul>'.$rezt.'</ul></li>';
- //    $rez='<ul class="items">'.$rez.'</ul>';
-    
  }
  
-//  $stt= '        <script type="text/javascript">
-//          </script>';
- //$stt.= "<div id='accordion'> <h3><a href='#'>HOME</a></h3> $rez</div>";
  
  $stt= $rez; 
-//  .'   
-//     <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-//  <div class="bg-white py-2 collapse-inner rounded">
-// '.$stt.'</div>
-// </div>';
- 
- //echo $rez; die; <a onclick="return openmodule('dash.php');" href="#">
- //die;
  mysqli_close($db);
  return ($stt);
  }  

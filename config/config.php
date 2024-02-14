@@ -32,6 +32,8 @@ ini_set('display_errors', '0');
 include("functions.php");
 include("dbfunctions.php");
 include("jqgridfunctions.php");
+include("frontend.php");
+
 // clean the input
 //  array_walk_recursive($_REQUEST,'clean_array');
 

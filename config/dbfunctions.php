@@ -64,9 +64,9 @@ function del_id($localtable, $iid, $idfld = 'id') {
     global $dbhost, $dbuser, $dbpassword, $database;
     $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .  mysqli_error($db));
     mysqli_select_db($db,$database) or die("Error conecting to db.");
-    $ssql = "update $localtable set del=1 where $idfld='$iid'";
+    $ssql = "update $localtable SET del = (del ^ 1) where $idfld='$iid'";
     writeLog($localtable, $ssql);
-//	echo $ssql;
+//	UPDATE llm_menu_items SET del = (del ^ 1) where id=45
     mysqli_query($db,$ssql);
     mysqli_close($db);
     return ( $ssql);

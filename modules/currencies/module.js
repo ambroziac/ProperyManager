@@ -3,6 +3,9 @@ var lastsel;
 var mid;
 //var surl='nom_captractor.php?t=1';
 var surl=urlphp+'?t=1';
+create_filter_Lable($("#filters")); 
+create_filter_del($("#filters")); 
+create_filter_Button($("#filters")); 
 
 
 jQuery("#list").jqGrid({
@@ -53,14 +56,6 @@ function booleanformatter (cellvalue, options, rowObject)
 return str
 }
 
-jQuery("#afisare").button({
-  icons: {
-    primary: "ui-icon-refresh"
-  }
-}).click(function(e) {
-    e.preventDefault();  //stop the browser from following
-    onchange();
-});
 
 
 function onchange() {
