@@ -213,6 +213,7 @@ function insert_update_fld($table, $data, $fld = 'id') {
     return ("{success: $r}");
 }
 
+
 function build_sql_insert_fld($table, $data, $fld) {
     unset($data['t']);
     unset($data['oper']);
@@ -254,5 +255,92 @@ function build_sql_whereLike($data) {
     $sql = implode(' and ', $cols);
 
     return($sql);
+}
+
+
+function insert_h_l_byID($table, $data, $tableL, $dataL, $idintableL) { // autodata2 este campul din a doua tabela in care se pune id-ul
+    global $dbhost, $dbuser, $dbpassword, $database;
+    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+
+//*** Start Transaction ***//  
+    mysqli_query($db,'SET AUTOCOMMIT=0') or die( mysqli_error($db));
+    mysqli_query($db,'START TRANSACTION') or die( mysqli_error($db));
+    // $data['id'] = 'NULL';
+    // $lsqlI = build_sql_insert_id($table, $data);
+
+    $lastid=insert_update_fld_ID( $db,$table, build_array_with_id( $data ), 'id' );
+    
+//echo $lsqlI;
+    // $result = mysqli_query($db,$lsqlI);
+    // $lastid = mysqli_insert_id($db);
+
+    $dataL[$idintableL] = $lastid;
+    //$dataL[$idintableL]='LAST_INSERT_ID()';
+
+    // writeLog($table, $lsqlI);
+    $lsqlI = build_sql_insert_id($tableL, $dataL);
+
+    $lastid=insert_update_fld_ID( $db,$tableL, build_array_with_id( $dataL ), 'id' );
+//echo $lsqlI;
+
+    // $result = mysqli_query($db,$lsqlI);
+
+    $r = ">" . mysqli_errno($db) .  mysqli_error($db);
+    if (mysqli_errno($db) == 0) {
+        $r = '';
+    }
+    // echo $lsqlS."||".$lsqlI."||".$lsqlU."||".$data['id'];
+    writeLog($tableL, $lsqlI);
+    mysqli_query($db,'COMMIT') or die( mysqli_error($db));
+    mysqli_query($db,'SET AUTOCOMMIT=1') or die( mysqli_error($db));
+
+    mysqli_close($db);
+    // return ("{success: $r}");
+    return $r;
+}
+
+
+function insert_update_fld_ID(&$db,$table, $data, $fld = 'id') {
+    global $dbhost, $dbuser, $dbpassword, $database;
+    $lsqlI = build_sql_insert_fld($table, $data, $fld);
+    $lsqlU = build_sql_update_fld($table, $data, $fld);
+    $lsqlS = build_sql_select_fld($table, $data, $fld);
+    // $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+    $r = '';
+    if ($data['id'] != '') {
+        $result = mysqli_query($db,$lsqlS);
+        if (!$result) {
+            header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+            die;
+        }
+        //if (mysqli_affected_rows()==0) {
+        if (mysqli_num_rows($result) == 0) {
+            $result = mysqli_query($db,$lsqlI);
+            writeLog($table, $lsqlI);
+            $r = mysqli_insert_id($db);
+            //echo $lsqlI;
+        } else {
+            $result = mysqli_query($db,$lsqlU);
+            if (!$result) {
+                header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+                die;
+            }
+            writeLog($table, $lsqlU);
+            $r = $data['id'] ;
+        }
+    } else {
+        $result = mysqli_query($db,$lsqlI);
+        if (!$result) {
+            header("HTTP/1.0 404 Error $lsqlI BECAUSE: " .  mysqli_error($db));
+            die;
+        }
+        writeLog($table, $lsqlI);
+        $r = mysqli_insert_id($db);
+    }
+//echo $lsqlS."||".$lsqlI."||".$lsqlU."||".$data['id'];
+    // mysqli_close($db);
+    return $r;
 }
 ?>

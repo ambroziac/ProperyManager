@@ -272,4 +272,53 @@ function getAccess() {
 
     return ( $rez );
 }
+
+
+function months_diff($date1, $date2)
+{
+    $begin = new DateTime( $date1 );
+    $end = new DateTime( $date2 );
+    $end = $end->modify( '+1 month' );
+
+    $interval = DateInterval::createFromDateString('1 month');
+
+    $period = new DatePeriod($begin, $interval, $end);
+    $counter = 0;
+    foreach($period as $dt) {
+        $counter++;
+    }
+
+    return $counter-1;
+}
+function days_diff($start, $end) {
+    $start_ts = strtotime($start);
+    $end_ts = strtotime($end);
+    $diff = $end_ts - $start_ts;
+    return round($diff / 86400);
+}
+/**
+ * Number of days between two dates.
+ *
+ * @param date $dt1    First date
+ * @param date $dt2    Second date
+ * @return int
+ */
+function daysBetween($dt1, $dt2) {
+    return date_diff(
+        date_create($dt2),  
+        date_create($dt1)
+    )->format('%a');
+}
+
+function add_days($date, $days) {
+    $end = new datetime( $date);
+    return  $end->modify( "+$days days" )->format('Y-m-d');
+}
+
+function addDay($date,$days){
+
+    $date = strtotime("+".$days." days", strtotime($date));
+    return  date("Y-m-d", $date);
+
+}
 ?>

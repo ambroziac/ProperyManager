@@ -14,7 +14,7 @@ jQuery("#list").jqGrid({
     datatype: "json",
     colNames:['id','Expense',"Deleted" ],
     colModel:[
-        {name:'id',index:'id', width:15, hidden:false,editable:true, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
+        {name:'id',index:'id', width:15, hidden:true,editable:false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
         {name:'name',index:'name', width:200, align:"center",editable:true,formoptions:{  elmprefix:"(*)"}, editoptions:{size:"50",maxlength:"25"}},
         // {name:'distribution',index:'distribution', hidden:false,width:100, align:"left",editable:true,edittype:'select', formatter:'select', editoptions:{value:"0:Nu;1:Property Units 1;2:Property Units 2;3:..."}},
         {name:'del',index:'del', hidden:false,width:70, align:"right",editable:false, edittype:'checkbox', editoptions: { value:"Da:Nu" },formatter:booleanformatter}

@@ -12,23 +12,24 @@ jQuery("#list").jqGrid({
 	editurl: surl,
 	height:250, width: 1000,
     datatype: "json",
-    colNames:['id','Expense',"Distribution","Deleted" ],
+    colNames:['id','Expense',"Distribution","Approval","Deleted" ],
     colModel:[
-        {name:'id',index:'id', width:15, hidden:false,editable:true, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
+        {name:'id',index:'id', width:50, hidden:false,editable:true, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
         {name:'name',index:'name', width:200, align:"center",editable:true,formoptions:{  elmprefix:"(*)"}, editoptions:{size:"50",maxlength:"25"}},
-        {name:'distribution',index:'distribution', hidden:false,width:100, align:"left",editable:true,edittype:'select', formatter:'select', editoptions:{value:"0:Nu;1:Property Units 1;2:Property Units 2;3:..."}},
+        {name:'distribution',index:'distribution', hidden:false,width:100, align:"left",editable:true,edittype:'select', formatter:'select', editoptions:{value:"0:Nu;1:cladire si M2;2:cladire si parcare;3:cladire si alte suprafete;4:contract"}},
+        {name:'approval_type',index:'approval_type', hidden:false,width:100, align:"left",editable:true,edittype:'select', formatter:'select', editoptions:{value:"0:fara approval;1:low aprroval;2:Senior approval"}},
         {name:'del',index:'del', hidden:false,width:70, align:"right",editable:false, edittype:'checkbox', editoptions: { value:"Da:Nu" },formatter:booleanformatter}
       ],
     pager: '#panel',
     scroll:1, loadonce:false,// aci trece in modu de imi place mie fara paginare
-   rowNum:400,
+    rowNum:400,
     viewrecords: true,
     viewrecords: true,
-   sortorder: "asc",
+    sortorder: "asc",
     sortname: 'id',
-	loadonce:false,
-   	mtype: "GET",
-	gridview: true,
+    loadonce:false,
+    mtype: "GET",
+    gridview: true,
     shrinkToFit: false,
     hidegrid:false
  

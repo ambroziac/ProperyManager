@@ -1,5 +1,5 @@
 
-
+mandatorySuffix="&nbsp;<span class='mystar' style='color:red'>*</span>";
 
 function create_daterange(myObj) {
     myObj.daterangepicker({dateFormat: 'yy-mm-dd', closeOnSelect: true, arrows: false,
@@ -141,7 +141,7 @@ function create_year_nimic(myObj) {
 
 function create_filter_del(myObj){
     myObj.append('\
-        <select id="del">\
+        <select id="del" class="form-control selectDel">\
           <option selected="selected" value="1">only Active</option>\
           <option value="2">only Deleted</option>\
           <option value="3">All</option>\
@@ -152,12 +152,12 @@ function create_filter_del(myObj){
 
 function create_filter_Lable(myObj){
     myObj.append('\
-    <strong>Filters:</strong>');
+    <strong class="ui-jqgrid-sortable">Filters:</strong>');
 }
 
 function create_filter_Button(myObj){
     myObj.append('\
-        <input type="button" id="afisare" value="Afisare" src="#" />\
+        <input type="button" id="afisare" value="Apply" src="#" class="fm-button btn btn-outline-secondary fm-button-icon-left active"/>\
         '
     );   
     insert_filter_button_js(myObj);

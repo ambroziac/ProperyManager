@@ -83,9 +83,9 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 <html lang = 'en'>
 <head>
 <meta charset = 'utf-8'>
-<title>Firewall add IP</title>
+<title>LLM Login</title>
 <meta name = 'description' content = ''>
-<meta name = 'author' content = ''>
+<meta name = 'author' content = 'InfoData'>
 <script src = 'js/library/jquery.js'></script>
 <link href = '//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css' rel = 'stylesheet'>
 <script src = '//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js'></script>
@@ -187,7 +187,6 @@ alt = ''>
 <?php echo $sError;
 ?>
 <form class = 'form-signin' method = 'post'>
-<input type = 'hidden' name = 'ips' value = "<?php echo $yourIP; ?>">
 <input type = 'text' name = 'usr' class = 'form-control' placeholder = 'Username' required autofocus>
 <input type = 'password' name = 'pass' class = 'form-control' placeholder = 'Password' required>
 <button class = 'btn btn-lg btn-primary btn-block' type = 'submit'>

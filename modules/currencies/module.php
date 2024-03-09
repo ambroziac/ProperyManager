@@ -113,7 +113,7 @@ if ( $t == 1 ) {
     if ( $method == 'POST' ) {
         $id = $_REQUEST[ 'id' ];
         $oper = $_REQUEST[ 'oper' ];
-        // die;
+        // die ($id);
 
         // edit
 

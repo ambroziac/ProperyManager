@@ -35,7 +35,7 @@ function openmoduleAnimat(sphp){
 
 
 function openmodule(sphp,sfort=0){
-   alert(""+sphp);
+  //  alert(""+sphp);
      $("#load_list").show(); $("#load_list").css("z-index", 1000);
                       $("#loading").dialog({ modal: true , dialogClass: 'no-close loading-step'});
                      $("#loading").dialog( "enable" );

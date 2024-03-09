@@ -102,7 +102,7 @@ if ( $t == 1 ) {
         $i = 0;
         while( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
             $responce->rows[ $i ][ 'id' ] = $row[ 'id' ];
-            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'name' ], $row[ 'distribution' ], $row[ 'del' ] );
+            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'name' ], $row[ 'distribution' ], $row[ 'approval_type' ], $row[ 'del' ] );
             $i++;
         }
         // return the formated data

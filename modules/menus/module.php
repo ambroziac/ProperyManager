@@ -36,7 +36,6 @@ if ( $userid == 0 ) {
     $_SESSION[ 'userid' ] = $userid;
 }
 
-
 //$t = $_REQUEST[ 't' ];
 // show reminder index
 if ( $t == 0 ) {
@@ -69,7 +68,7 @@ if ( $t == 1 ) {
 
         //connect
         if ( !$sidx ) $sidx = 1;
-        $db = mysqli_connect( $dbhost,$dbuser_ro, $dbpassword_ro)
+        $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro )
         or die( 'Connection Error: ' . mysqli_error( $db ) );
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
@@ -119,8 +118,8 @@ if ( $t == 1 ) {
 
         if ( ( $oper == 'edit' ) or ( $oper == 'add' ) ) {
             $ldataArray = $_REQUEST;
-            // echo "<pre>";
-            // print_r($ldataArray);
+            // echo '<pre>';
+            // print_r( $ldataArray );
             // die();
             echo insert_update_fld( $local_edit_table, build_array_with_id( $ldataArray ), 'id' );
         }

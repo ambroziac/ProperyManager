@@ -1,7 +1,6 @@
 // We use a document ready jquery function.
 var lastsel;
 var mid;
-//var surl='nom_captractor.php?t=1';
 var surl=urlphp+'?t=1';
 create_filter_Lable($("#filters")); 
 create_filter_del($("#filters")); 
@@ -15,37 +14,88 @@ jQuery("#list").jqGrid({
     datatype: "json",
     colNames:['id','Currency',"Deleted" ],
     colModel:[
-        {name:'id',index:'id', width:15, hidden:false,editable:true, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
+        {name:'id',index:'id', width:15, hidden:true,editable:false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
         {name:'currency',index:'currency', width:200, align:"center",editable:true,formoptions:{  elmprefix:"(*)"}, editoptions:{size:"50",maxlength:"25"}},
         {name:'del',index:'del', hidden:false,width:70, align:"right",editable:false, edittype:'checkbox', editoptions: { value:"Da:Nu" },formatter:booleanformatter}
       ],
     pager: '#panel',
     scroll:1, loadonce:false,// aci trece in modu de imi place mie fara paginare
-   rowNum:400,
+    rowNum:400,
     viewrecords: true,
-//    rowList:[10,20,30],
-      //viewrecords defines the view the total records from the query in the pager
-    //bar. The related tag is: records in xml or json definitions.
     viewrecords: true,
-   sortorder: "asc",
+    sortorder: "asc",
     sortname: 'id',
 	loadonce:false,
    	mtype: "GET",
 	gridview: true,
     shrinkToFit: false,
-    hidegrid:false
+    hidegrid:false,
+    iconSet: "fontAwesome"
 
 });
 
 
-jQuery("#list").jqGrid('navGrid','#panel',{del:true,add:true,edit:true, view:true,search:false}, //butoane
-	  {reloadAfterSubmit:false,checkOnSubmit:true, jqModal:true,viewPagerButtons:false,  closeOnEscape:true, closeAfterEdit:true,editCaption: "Editare Date Camion", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500}, // edit
-	  {reloadAfterSubmit:true, jqModal:true,viewPagerButtons:false, closeOnEscape:true, width: 400,clearAfterAdd:true,closeAfterAdd:true, viewPagerButtons:false,addCaption: "Editeaza Date Camion", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500 }  , //add
-	  {reloadAfterSubmit:false,jqModal:true, closeOnEscape:true,viewPagerButtons:false}, //del
+jQuery("#list").jqGrid('navGrid','#panel',
+    {
+        edit:true, 
+        add:true, 
+        del:true,
+        view:true,
+        search: false
+    },
+    { //edit
+        editCaption: "Edit", 
+        edittext: "Edit", 
+        viewPagerButtons:false,
+        closeOnEscape: true, 
+        closeAfterEdit: true, 
+        savekey: [true, 13], 
+        width: "500", 
+        reloadAfterSubmit: true, 
+        bottominfo: "Fields marked with (*) are required", 
+        top: "60", 
+        left: "5", 
+        right: "5"
+        // ,
+        // onclickSubmit: function (response, postdata) {
+        //     //call edit button
+        //     EditPost(postdata);
+        // }
+    },
+    { //add
+        addCaption: "Add", 
+        addtext: "Add", 
+        closeOnEscape: true, 
+        closeAfterEdit: true, 
+        clearAfterAdd:true,
+        closeAfterAdd:true,
+        savekey: [true, 13], 
+        width: "500", 
+        reloadAfterSubmit: true, 
+        bottominfo: "Fields marked with (*) are required", 
+        top: "60", 
+        left: "5", 
+        right: "5"
+        // ,
+        // onclickSubmit: function (response, postdata) {
+        //     AddPost(postdata);
+        // }
+    },
+      {reloadAfterSubmit:true,jqModal:true, closeOnEscape:true,viewPagerButtons:false}, //del
 	  {jqModal:true,closeOnEscape:true},  //search
 	  {jqModal:true,closeOnEscape:true, width: 500} // view options
-);
+    
+    );
 
+    // function EditPost(params) {
+    //     //Here you need to define ajax call for update records to server
+    //     console.log(params);
+    // }
+
+//     function AddPost(params) {
+//         //Here you need to define ajax call for insert records to server
+//         console.log(params);
+// }
 
 
 function booleanformatter (cellvalue, options, rowObject)
@@ -55,8 +105,6 @@ function booleanformatter (cellvalue, options, rowObject)
     
 return str
 }
-
-
 
 function onchange() {
       //var tip = $("input[name='del']:checked").val();
