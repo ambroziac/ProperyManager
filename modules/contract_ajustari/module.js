@@ -6,14 +6,13 @@ create_filter_Lable($("#filters"));
 create_filter_del($("#filters")); 
 create_filter_Button($("#filters")); 
 
-
 jQuery("#list").jqGrid({
     url:surl,
 	editurl: surl,
 	height:150, 
     autowidth: true, 
     datatype: "json",
-    colNames:['NR',"Contract","Title","Date","Original Chirie surface","Original Chirie Parcare","Original Chirie <br> Alte surface","N Chirie surface","N Chirie parcare","N Chirie Alte surface","Data adaugare","Deleted" ],
+    colNames:['#',"Title","Contract","Start Date","Original Chirie surface","Original Chirie Parcare","Original Chirie <br> Alte surface","Ajustare %","N Chirie surface","N Chirie parcare","N Chirie Alte surface","Original Service charge","N service charge" ,"Data adaugare","Deleted" ],
     colModel:[
         {name:'id',index:'id', width:100, hidden:false,editable:false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
         {name:'id_contract',index:'id_contract', width:200, align:"center",editable:true,formoptions:{ label: "Nume contract"+mandatorySuffix}, editoptions:{size:"50",maxlength:"25"},editrules:{required:true}},
@@ -23,10 +22,12 @@ jQuery("#list").jqGrid({
         {name: 'old_chirie_surface', index: 'old_chirie_surface', hidden: false, width: 100, align: "right", sorttype: "integer",editable:true, formatter: "number"},
         {name: 'old_chirie_parcare', index: 'old_chirie_parcare', hidden: false, width: 100, align: "right", sorttype: "integer", editable:true,formatter: "number",editrules: {required: true}},
         {name: 'old_chirie_alte', index: 'old_chirie_alte', hidden: false, width: 100, align: "right", sorttype: "integer", editable:true,formatter: "number",editrules: {required: true}},
-
-        {name: 'new_chirie_surface', index: 'new_chirie_surface', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
-        {name: 'new_chirie_parcare', index: 'new_chirie_parcare', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
-        {name: 'new_chirie_alte', index: 'new_chirie_alte', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
+        {name: 'ajustareProc', index: 'ajustareProc', hidden: false, width: 100, align: "right", sorttype: "integer", editable:true,formatter: "number",editrules: {required: true}},
+        {name: 'chirie_surface', index: 'chirie_surface', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
+        {name: 'chirie_parcare', index: 'chirie_parcare', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
+        {name: 'chirie_alte', index: 'chirie_alte', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
+        {name: 'old_service_charge', index: 'old_service_charge', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
+        {name: 'service_charge', index: 'service_charge', hidden: false, width: 80, align: "right", sorttype: "float",editable:true, formatter: "number",editrules: {required: true}},
 
         {name:'add_date',index:'add_date',hidden:false, width:100, align:"center",editable:true, editoptions: { edithidden:false, size: 20, maxlengh: 20, dataInit: function(element) {$(element).datepicker({dateFormat:'yy-mm-dd'})}},   editrules: { required: true} },
        

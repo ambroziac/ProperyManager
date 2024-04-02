@@ -50,24 +50,14 @@ if ( $t == 0 ) {
 
 if ( $t == 1 ) {
     if ( $method == 'GET' ) {
-
-        $page = $_REQUEST[ 'page' ];
-        $limit = $_REQUEST[ 'rows' ];
-        $sidx = $_REQUEST[ 'sidx' ];
-        $sord = $_REQUEST[ 'sord' ];
-
-        if ( isset( $_REQUEST[ 'del' ] ) ) {
-            $tdel = $_REQUEST[ 'del' ];
-        } else {
-            $tdel = '1';
-        }
-        // del conditions
-        $delcond = 'where del=0';
-        if ( $tdel == '2' ) {
-            $delcond = 'where del=1';
-        }
-        if ( $tdel == '3' ) {
-            $delcond = '';
+        $page = $_REQUEST['page'];
+        $limit = $_REQUEST['rows'];
+        $sidx = $_REQUEST['sidx'];
+        $sord = $_REQUEST['sord'];
+// create query from filters
+        $sGenWhere = build_where_search($_REQUEST);
+        if (strlen($sGenWhere) > 0) {
+            $sGenWhere = ' where ' . $sGenWhere;
         }
 
         //connect
@@ -77,7 +67,7 @@ if ( $t == 1 ) {
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
         // calculate the number of rows for the query. We need this to paging the result
-        $result = mysqli_query( $db, "SELECT COUNT(*) AS count FROM $local_view_table $delcond " );
+        $result = mysqli_query( $db, "SELECT COUNT(*) AS count FROM $local_view_table $sGenWhere " );
         $row = mysqli_fetch_array( $result, MYSQLI_ASSOC );
         $count = $row[ 'count' ];
 
@@ -94,7 +84,7 @@ if ( $t == 1 ) {
         if ( $start <0 ) $start = 0;
 
         // the actual query for the grid data
-        $SQL = "select * from $local_view_table $delcond  ORDER BY  $sidx $sord LIMIT $start , $limit;";
+        $SQL = "select * from $local_view_table $sGenWhere  ORDER BY  $sidx $sord LIMIT $start , $limit;";
         $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.'.mysqli_error( $db ) );
 
         // constructing a JSON
@@ -105,8 +95,8 @@ if ( $t == 1 ) {
         $i = 0;
         while( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
             $responce->rows[ $i ][ 'id' ] = $row[ 'id' ];
-            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'furnizor' ],  $row[ 'title'], $row['tip'], $row[ 'building'], $row[ 'contract'], $row[ 'suma'], $row[ 'tva'],
-            $row[ 'moneda'], $row[ 'exchange'], $row[ 'ref'],$row[ 'data_cheltuiala'], $row[ 'data_start'], $row[ 'data_end'], $row[ 'perioada_days'], $row[ 'termen_plata_zile'], $row[ 'termen_plata_data'],  $row[ 'del' ] );
+            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ],$row[ 'aprobat' ], $row[ 'furnizor' ],  $row[ 'title'], $row['tip'], $row[ 'building'], $row[ 'contract'], $row[ 'suma'], $row[ 'tva'],
+            $row[ 'moneda'], $row[ 'exchange'], $row[ 'prevision'],$row[ 'ref'],$row[ 'data_cheltuiala'], $row[ 'data_start'].' - '. $row[ 'data_end'], $row[ 'perioada_days'], $row[ 'termen_plata_zile'], $row[ 'termen_plata_data'],  $row[ 'linkPrevision'], $row[ 'del' ] );
             $i++;
         }
         // return the formated data
@@ -117,7 +107,12 @@ if ( $t == 1 ) {
     if ( $method == 'POST' ) {
         $id = $_REQUEST[ 'id' ];
         $oper = $_REQUEST[ 'oper' ];
+        unset($_REQUEST[ 'aprobat']);
         // die;
+if ($_REQUEST[ 'tip_cheltuiala']==9 ) {
+    unset($_REQUEST[ 'id_building']);
+} else {    unset($_REQUEST[ 'id_contract']);
+}
 
         // edit
 
@@ -132,7 +127,20 @@ if ( $t == 1 ) {
             // echo "<pre>";
             // print_r($ldataArray);
             // die();
-            echo insert_update_fld( $local_edit_table, build_array_with_id( $ldataArray ), 'id' );
+            if ($oper == 'add') {
+                $ldataArray2['id_user_add']=$userid;
+                $ldataArray2['tip_approval']=getApprovalType($ldataArray['tip_cheltuiala']);
+                $ldataArray2['user_permission']=getApprovalPermission($userid);
+                if ($ldataArray2['user_permission']>=$ldataArray2['tip_approval']) {
+                  $ldataArray2['note']="auto aprobat";
+                  $ldataArray2['aprobat']=1;
+                  $ldataArray2['id_user_approve']=$userid;
+                }
+
+                echo insert_h_l_byID($local_edit_table,$ldataArray,"approvals",$ldataArray2,"id_cheltuiala");}
+            else {
+                echo insert_update_fld( $local_edit_table, build_array_with_id( $ldataArray ), 'id' );
+            }
         }
 
         if ( $oper == 'del' ) {

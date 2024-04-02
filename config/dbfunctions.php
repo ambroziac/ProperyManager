@@ -189,7 +189,7 @@ function insert_update_fld($table, $data, $fld = 'id') {
             $result = mysqli_query($db,$lsqlI);
             writeLog($table, $lsqlI);
             $r = 'I';
-            //echo $lsqlI;
+            echo $lsqlI;
         } else {
             $result = mysqli_query($db,$lsqlU);
             if (!$result) {
@@ -343,4 +343,71 @@ function insert_update_fld_ID(&$db,$table, $data, $fld = 'id') {
     // mysqli_close($db);
     return $r;
 }
+
+// get cladire surfaces
+function getBuildingSurf($id,&$d1,&$d2,&$d3) {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+
+    $sql = " select * from  buildings where id=$id limit 0,1";
+
+    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
+    $srez = '';
+    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
+         $d1=$row['m2'];
+         $d2=$row['parcari'];
+         $d3=$row['m2_alte'];
+    }
+    mysqli_close($db);
+    return $srez;
+}
+
+// get cheltuiala approval type
+function getApprovalType($id) {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+
+    $sql = " select approval_type from  list_expense_type where id=$id  limit 0,1";
+
+    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
+    $srez = 0;
+    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
+        $srez= $row['approval_type'];
+    }
+    mysqli_close($db);
+    return $srez;
+}
+
+// get approvel permission user
+function getApprovalPermission($id) {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+
+    $sql = " select * from  llm_q_user_menu where id_user=$id and id_menu_item=65 limit 0,1";
+
+    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
+    $srez = 0;
+    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
+        if ($row['opt1']==1) {$srez=1;}
+        if ($row['opt2']==1) {$srez=2;}
+    }
+    mysqli_close($db);
+    return $srez;
+}
+
+
+function maxDate($s1,$s2){
+    $d1 = new DateTime($s1);
+    $d2 = new DateTime($s2);
+    return  max($d1, $d2)->format('Y-m-d');
+}
+function minDate($s1,$s2){
+    $d1 = new DateTime($s1);
+    $d2 = new DateTime($s2);
+    return  min($d1, $d2)->format('Y-m-d');
+}
+
 ?>

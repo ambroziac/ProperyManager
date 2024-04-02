@@ -51,23 +51,14 @@ if ( $t == 0 ) {
 if ( $t == 1 ) {
     if ( $method == 'GET' ) {
 
-        $page = $_REQUEST[ 'page' ];
-        $limit = $_REQUEST[ 'rows' ];
-        $sidx = $_REQUEST[ 'sidx' ];
-        $sord = $_REQUEST[ 'sord' ];
-
-        if ( isset( $_REQUEST[ 'del' ] ) ) {
-            $tdel = $_REQUEST[ 'del' ];
-        } else {
-            $tdel = '1';
-        }
-        // del conditions
-        $delcond = 'where del=0';
-        if ( $tdel == '2' ) {
-            $delcond = 'where del=1';
-        }
-        if ( $tdel == '3' ) {
-            $delcond = '';
+        $page = $_REQUEST['page'];
+        $limit = $_REQUEST['rows'];
+        $sidx = $_REQUEST['sidx'];
+        $sord = $_REQUEST['sord'];
+// create query from filters
+        $sGenWhere = build_where_search($_REQUEST);
+        if (strlen($sGenWhere) > 0) {
+            $sGenWhere = ' and ' . $sGenWhere;
         }
 
         //connect
@@ -77,7 +68,7 @@ if ( $t == 1 ) {
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
         // calculate the number of rows for the query. We need this to paging the result
-        $result = mysqli_query( $db, "SELECT COUNT(*) AS count FROM $local_view_table $delcond " );
+        $result = mysqli_query( $db, "SELECT COUNT(*) AS count FROM $local_view_table where 1=1 $sGenWhere " );
         $row = mysqli_fetch_array( $result, MYSQLI_ASSOC );
         $count = $row[ 'count' ];
 
@@ -94,7 +85,7 @@ if ( $t == 1 ) {
         if ( $start <0 ) $start = 0;
 
         // the actual query for the grid data
-        $SQL = "select * from $local_view_table $delcond  ORDER BY  $sidx $sord LIMIT $start , $limit;";
+        $SQL = "select * from $local_view_table where 1=1 $sGenWhere  ORDER BY  $sidx $sord LIMIT $start , $limit;";
         $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.'.mysqli_error( $db ) );
 
         // constructing a JSON
@@ -106,9 +97,10 @@ if ( $t == 1 ) {
         while( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
             $responce->rows[ $i ][ 'id' ] = $row[ 'id' ];
             $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'name' ],  $row[ 's_client'],  $row[ 's_building']  , $row[ 'm2_leased' ], $row[ 'parking_leased' ], $row[ 'm2_alte_leased' ], 
-            $row[ 'chirie_surface' ], $row[ 'chirie_parcare' ], $row[ 'chirie_alte'], $row[ 'moneda'],
+            $row[ 'chirie_surface' ], $row[ 'chirie_parcare' ], $row[ 'chirie_alte'], $row[ 'moneda'],$row[ 'service_charge'],
              $row[ 'start_date' ], $row[ 'end_date' ],
-             $row[ 'months' ], $row[ 'option_date' ],  $row[ 'movein_date' ] , $row[ 'discount_months' ] ,$row[ 'agent_months' ] ,  $row[ 'garantie_months' ],  $row[ 'id_ajustare' ]  ,  $row[ 'del' ]);
+             $row[ 'months' ], $row[ 'option_date' ],  $row[ 'movein_date' ] , $row[ 'discount_months' ] ,$row[ 'agent_months' ] ,  $row[ 'garantie_months' ],  $row[ 'electric_contor' ], $row[ 'apa_contor' ],
+             $row[ 'id_ajustare' ]  ,  $row[ 'del' ]);
             $i++;
         }
         // return the formated data
@@ -138,7 +130,8 @@ if ( $t == 1 ) {
             $ldataArray2['chirie_parcare']= $ldataArray['chirie_parcare'];
             $ldataArray2['chirie_alte']= $ldataArray['chirie_alte'];
             $ldataArray2['start_date']= $ldataArray['start_date'];
-            
+            $ldataArray2['service_charge']= $ldataArray['service_charge'];
+
             $ldataArray2['id']= $ldataArray['id_ajustare'];
             // $ldataArray2['']= $ldataArray[''];
             unset($ldataArray['id_ajustare']);

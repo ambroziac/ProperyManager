@@ -57,4 +57,89 @@ function getFieldVal($ssql, $sfield) {
     return $srez;
 }
 
+$ops = array(
+    'eq'=>'=', //equal
+    'ne'=>'<>',//not equal
+    'lt'=>'<', //less than
+    'le'=>'<=',//less than or equal
+    'gt'=>'>', //greater than
+    'ge'=>'>=',//greater than or equal
+    'bw'=>'LIKE', //begins with
+    'bn'=>'NOT LIKE', //doesn't begin with
+    'in'=>'LIKE', //is in
+    'ni'=>'NOT LIKE', //is not in
+    'ew'=>'LIKE', //ends with
+    'en'=>'NOT LIKE', //doesn't end with
+    'cn'=>'LIKE', // contains
+    'nc'=>'NOT LIKE'  //doesn't contain
+);
+function getWhereClause($col, $oper, $val){
+    global $ops;
+    if($oper == 'bw' || $oper == 'bn') $val .= '%';
+    if($oper == 'ew' || $oper == 'en' ) $val = '%'.$val;
+    if($oper == 'cn' || $oper == 'nc' || $oper == 'in' || $oper == 'ni') $val = '%'.$val.'%';
+    return " WHERE $col {$ops[$oper]} '$val' ";
+
+}
+function getWhere(&$GET){
+$where = ""; //if there is no search request sent by jqgrid, $where should be empty
+$searchField = isset($GET['searchField']) ? $GET['searchField'] : false;
+$searchOper = isset($GET['searchOper']) ? $GET['searchOper']: false;
+$searchString = isset($GET['searchString']) ? $GET['searchString'] : false;
+if ($GET['_search'] == 'true') {
+    $return = getWhereClause($searchField,$searchOper,$searchString);
+}   
+}
+
+
+function build_where_search(&$data) { 
+    unset($data['t']);
+    unset($data['_search']);
+    unset($data['nd']);
+    unset($data['rows']);
+    unset($data['page']);
+    unset($data['sidx']);
+    unset($data['sord']);
+    unset($data['totalrows']);
+    unset($data['filters']);
+    unset($data['dell']);
+    // if (isset($data['Del'])) {
+    //     $data['del']=$data['Del'];
+    //     unset($data['Del']);
+    // }
+
+    if ( isset( $data[ 'del' ] ) ) {
+        switch ($data[ 'del' ] ) {
+            case 1:
+                $data[ 'del' ] =0;
+              break;
+              case 2:
+                $data[ 'del' ] =1;
+              break;
+              case 3:
+                unset($data[ 'del' ]);
+              break;
+          }
+        } else {
+            $data[ 'del' ] =0;
+        }
+
+    $Astring = array("title", "name", "caption","currency","tbl","phrase","ip","stamp","cost");
+    $Sstrings=implode(' ', $Astring);
+    $cols = array();
+    foreach ($data as $key => $val) {
+
+        // if ((substr($key, 0, 3) == 'id_') or ( substr($key, 0, 4) == 'data') or ( strpos($key, "total") !== false ) or ( strpos($key, "suma") !== false )) {
+            if (stripos($Sstrings, $key)!== false)  {
+                
+                $vv = "%" . trim($val) . "%";
+                $cols[] = "$key like \"" . $vv . "\"";
+        } else {
+            $cols[] = "$key = '$val'";
+        }
+    }
+    $sql = implode(' and ', $cols);
+    return($sql);
+}
+
 ?>

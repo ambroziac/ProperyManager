@@ -105,8 +105,8 @@ if ( $t == 1 ) {
         $i = 0;
         while( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
             $responce->rows[ $i ][ 'id' ] = $row[ 'id' ];
-            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'title' ],  $row[ 'date'],  $row[ 'old_chirie_surface']  , $row[ 'old_chirie_parcare' ], $row[ 'old_chirie_alte' ], 
-            $row[ 'new_chirie_surface' ], $row[ 'new_chirie_parcare' ], $row[ 'new_chirie_alte' ], $row[ 'add_date'],  $row[ 'del' ] );
+            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ], $row[ 'title' ],  $row[ 'id_contract' ], $row[ 'start_date'],  $row[ 'old_chirie_surface']  , $row[ 'old_chirie_parcare' ], $row[ 'old_chirie_alte' ], $row[ 'ajustareProc' ] ,
+            $row[ 'chirie_surface' ], $row[ 'chirie_parcare' ], $row[ 'chirie_alte' ],$row[ 'old_service_charge' ],$row[ 'service_charge' ], $row[ 'add_date'],  $row[ 'del' ] );
             $i++;
         }
         // return the formated data

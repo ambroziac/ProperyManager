@@ -1,15 +1,21 @@
 <script>
     var userid={userid};
     var urlphp="modules/{urlphp}/module.php" 
-    var urlactions='{utlactions}';
     var user_rights='{rights}';
+		var urlactions='{utlactions}';
+
     arights=user_rights.split('-');
 </script>
 <h1 class="h3 mb-2 text-gray-800">{title}</h1>
-<p class="mb-4" id="filters" >
+<form> <div class="form-check form-check-inline">
+    <p id="filters" >
+</div>
+
+</form>
 </p>
 <div class="card shadow mb-4">
 <table id="list"></table>
 <div id="panel"></div>
+<div id="details"></div>
 </div>
 <script src="modules/{urlphp}/module.js?{sid}" type="text/javascript"> </script>

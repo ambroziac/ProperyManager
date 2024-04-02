@@ -12,7 +12,7 @@ jQuery("#list").jqGrid({
 	editurl: surl,
 	height:250, width: 1000,
     datatype: "json",
-    colNames:['id','Expense',"Distribution","Approval","Deleted" ],
+    colNames:['#','Expense',"Distribution","Approval","Deleted" ],
     colModel:[
         {name:'id',index:'id', width:50, hidden:false,editable:true, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
         {name:'name',index:'name', width:200, align:"center",editable:true,formoptions:{  elmprefix:"(*)"}, editoptions:{size:"50",maxlength:"25"}},

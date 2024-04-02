@@ -1,5 +1,53 @@
 
-mandatorySuffix="&nbsp;<span class='mystar' style='color:red'>*</span>";
+var mandatorySuffix="&nbsp;<span class='mystar' style='color:red'>*</span>";
+var llmContract= {formoptions:{ label: "Contract"+mandatorySuffix},  width: 200, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=contractEX&def=1"}};
+var llmContractApa= {formoptions:{ label: "Contract"+mandatorySuffix},  width: 200, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=contractEX&def=2"}};
+var llmContractEle= {formoptions:{ label: "Contract"+mandatorySuffix},  width: 200, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=contractEX&def=3"}};
+
+var llmFurnizor={formoptions:{ label: "Furnizor"+mandatorySuffix}, width: 120, align: "right", edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=furnizor&def=1"}};
+var llmBuilding={formoptions:{ label: "Cladire"+mandatorySuffix},  width: 100, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=building&def=1"}};
+var llmVAT={formoptions:{ label: "TVA "+mandatorySuffix}, width: 100, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=tva&def=1"}};
+var llmMoneda={formoptions:{ label: "Moneda "+mandatorySuffix},  width: 80, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=moneda&def=1"}};
+var llmDaNu={  width: 100, align: "right", edittype: "select",  formatter:'select', editoptions:{value:"0:Nu;1:Da"}};
+var llmDatePick={ width:100, align:"center",editoptions: { size: 20, maxlengh: 20, dataInit: function(element) {$(element).datepicker({dateFormat:'yy-mm-dd'})}}};
+var llmApproval={width: 100, align: "right",edittype:'select', formatter:'select', editoptions:{value:"0:Pending;1:Aprobat;2:Reject"},
+cellattr: function(rowId, val, rawObject) {
+    if (val==0) { return " bgcolor= 'yellow'";}
+    if (val==1) { return " bgcolor= 'lightgreen'";}
+    if (val==2) { return " bgcolor= 'lightcoral'";}
+}};
+var llmPerioada={ width:100, align:"center",formoptions:{ label: "Perioada"+mandatorySuffix}, editoptions: { edithidden:false, size: 20, maxlengh: 20,          
+    dataInit : function (elem) {
+       $(elem).daterangepicker({ 
+           locale: {
+               format: 'YYYY-MM-DD'
+             },
+           dateFormat:'YYYY-MM-DD', 
+            onClose: function(event) {
+                // $('#list').trigger("reloadGrid",[{page:1}]);
+            }
+       });
+}  
+   }, };
+
+var llmDatePickerSearch={ width:100, align:"center", editoptions: { edithidden:false, size: 20, maxlengh: 20, dataInit: function(element) {$(element).datepicker({dateFormat:'yy-mm-dd'})}},
+   searchoptions: {
+       sopt: ['eq'],
+       dataInit: function (elem) {
+           $(elem).datepicker({
+               dateFormat:'yy-mm-dd',
+               changeYear: true,
+               changeMonth: true,
+               onSelect: function (dateText, inst) {
+                   setTimeout(function () {
+                      mygrid[0].triggerToolbar();
+                   }, 50);
+               }
+           });
+       }
+   }};
+
+
 
 function create_daterange(myObj) {
     myObj.daterangepicker({dateFormat: 'yy-mm-dd', closeOnSelect: true, arrows: false,
@@ -81,19 +129,21 @@ function createDaterange(myObj, fctOnclose, fctOnChange) {
 
 }
 
-function create_datepicker(myObj, def) {
+function create_datepicker(myObj, def,slabel) {
     // creaza un datapicker
     // daca def este
     // 1 for current date
     // 2 for first date
     // 3 for first date of the month
-    myObj.datepicker({dateFormat: 'yy-mm-dd'
+
+    myObj.append(' <label for="dataPick">'+slabel+'</label><br>  <input class="form-control selectDel" id="dataPick" type="text" /> '); 
+    $("#dataPick").datepicker({dateFormat: 'yy-mm-dd'
         , dayNamesMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thr', 'Fri', 'Sat'], monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         showButtonPanel: true, currentText: 'This Month', closeText: 'Close'});
-    myObj.width(80);
+        $("#dataPick").width(80);
     if (def == 1) {
         // pune data curenta
-        myObj.val(function () {
+        $("#dataPick").val(function () {
             var currentTime = new Date();
             var month = parseInt(currentTime.getMonth() + 1);
             month = month <= 9 ? "0" + month : month;
@@ -105,10 +155,10 @@ function create_datepicker(myObj, def) {
     }
     if (def == 2) {
         // pune data cea mai veche
-        myObj.val("1980-01-01");
+        $("#dataPick").val("1980-01-01");
     }
     if (def == 3) {
-        myObj.val(function () {
+        $("#dataPick").val(function () {
             var currentTime = new Date();
             var month = parseInt(currentTime.getMonth() + 1);
             month = month <= 9 ? "0" + month : month;
@@ -150,6 +200,17 @@ function create_filter_del(myObj){
     );   
 }
 
+function create_filter_anulat(myObj){
+    myObj.append('\
+        <select id="del" class="form-control selectDel">\
+          <option selected="selected" value="1">doar neanulate</option>\
+          <option value="2">doar anulate</option>\
+          <option value="3">toate</option>\
+        </select>\
+'
+    );   
+}
+
 function create_filter_Lable(myObj){
     myObj.append('\
     <strong class="ui-jqgrid-sortable">Filters:</strong>');
@@ -162,6 +223,7 @@ function create_filter_Button(myObj){
     );   
     insert_filter_button_js(myObj);
 }
+
 function insert_filter_button_js(myObj){
 var txt = '\
 jQuery("#afisare").button({\

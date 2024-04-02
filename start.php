@@ -82,6 +82,9 @@ if ($t == 0) {
     // $ltpl_master = str_replace("{css}", $lcss , $ltpl_master);
    
     $ltpl_master = str_replace("{copyright}", $sCopyright , $ltpl_master);
+    $ltpl = str_replace( '{utlactions}', $urlactions, $ltpl );
+    $ltpl = str_replace( '{utlactions2}', $urlactionsNew, $ltpl );
+
 
     
 //     echo $ltpl_master;
