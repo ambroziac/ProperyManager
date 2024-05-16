@@ -55,7 +55,7 @@ function openmodule(sphp,sfort=0){
           // $('[aria-expanded=true]').addClass("collapsed").attr("aria-expanded","false");
           // $('[aria-expanded=true]').trigger("click");
          if (sfort==0) {
-          $('.sidebar').find('[aria-expanded=true]').trigger("click");
+         // $('.sidebar').find('[aria-expanded=true]').trigger("click");
          }  
           
 

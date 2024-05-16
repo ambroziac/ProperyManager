@@ -189,7 +189,7 @@ function get_tpl_db_auto() {
     global $userid, $ERPclient, $ERPversion, $supportEmail;
     // check my ip
     if ( !getAccess() ) {
-        echo 'Accesul la aceasta aplicatie este restrictionat<br/> Daca sunteti indreptatiti sa folositi aplicatia trimiteti email la it@stepone.ro  ' . get_ip_address();
+        echo 'Accesul la aceasta aplicatie este restrictionat<br/> Daca sunteti indreptatiti sa folositi aplicatia trimiteti email la ambrozie@gmail.com    ' . get_ip_address();
         // send a message with the ip and other informations
         $sbody = '<b>IP:</b> ' . get_ip_address();
         $sbody .= '<br><b>Host:</b> ' . GetHostByName( $REMOTE_ADDR );
@@ -221,7 +221,7 @@ function get_tpl_module_auto() {
     global $userid, $ERPclient, $ERPversion, $supportEmail;
     // check my ip
     if ( !getAccess() ) {
-        echo 'Accesul la aceasta aplicatie este restrictionat<br/> Daca sunteti indreptatiti sa folositi aplicatia trimiteti email la it@stepone.ro  ' . get_ip_address();
+        echo 'Accesul la aceasta aplicatie este restrictionat<br/> Daca sunteti indreptatiti sa folositi aplicatia trimiteti email la ambrozie@gmail.com  ' . get_ip_address();
         // send a message with the ip and other informations
         $sbody = '<b>IP:</b> ' . get_ip_address();
         $sbody .= '<br><b>Host:</b> ' . GetHostByName( $REMOTE_ADDR );
@@ -320,5 +320,10 @@ function addDay($date,$days){
     $date = strtotime("+".$days." days", strtotime($date));
     return  date("Y-m-d", $date);
 
+}
+
+function dateReformat($date){
+    $d = explode("-", $date);
+    return $d[2]."-".$d[1]."-".$d[0];   
 }
 ?>

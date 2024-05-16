@@ -171,6 +171,56 @@ function create_datepicker(myObj, def,slabel) {
 
 }
 
+function create_datepickerMMYY(myObj, def,slabel) {
+    // creaza un datapicker
+    // daca def este
+    // 1 for current date
+    // 2 for first date
+    // 3 for first date of the month
+    var today=new Date();
+
+    myObj.append(' <label class="selectDel" for="dataPickMMYY">'+slabel+'</label><br>  <input class="form-control selectDel date-pickerMMYY" id="dataPickMMYY" type="text" /> '); 
+    $("#dataPickMMYY").datepicker({ dateFormat: 'mm-yy',maxDate: "+1y"
+        , dayNamesMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thr', 'Fri', 'Sat']
+        , monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+        , monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        showButtonPanel: true, currentText: 'Luna curenta', closeText: 'OK'})
+        
+    .datepicker("option", "changeMonth", true)
+    .datepicker("option", "changeYear", true)
+    .datepicker("option", "showButtonPanel", true)
+    .datepicker("option", "onClose", function(e){
+         var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+         var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+         $(this).datepicker("setDate",new Date(year,month,1));
+});
+        
+        $("#dataPickMMYY").width(80);
+        // $("#dataPickMMYY").val($.datepicker.formatDate('MM yy', new Date(year, month, 1)));
+        $(".date-pickerMMYY").focus(function () {
+            $(".ui-datepicker-calendar").hide();
+            $("#ui-datepicker-div").position({
+                my: "center top",
+                at: "center bottom",
+                of: $(this)
+            });
+        });
+
+       
+    if (def == 1) {
+        // pune data curenta
+        $("#dataPickMMYY").datepicker("setDate", new Date(today.getFullYear(), today.getMonth(), today.getDay())) ;
+    }
+    // if (def == 2) {
+    //     // pune data cea mai veche
+    //     $("#dataPick").val("1980-01-01");
+    // }
+    if (def == 3) {
+        $("#dataPickMMYY").datepicker("setDate", new Date(today.getFullYear(), today.getMonth(),1)) ;
+    }
+
+}
+
 function create_year(myObj) {
     for (i = new Date().getFullYear(); i > 2000; i--)
     {
@@ -246,4 +296,12 @@ else
 
 // Finally, insert the script element into the div
 myObj.append(scr);
+}
+
+// create select with customers with invoices
+function create_customers_F(myObj) {
+    $.post(urlactions, {model: 'combosel', t: 'clientI'}, function (data) {
+        myObj.append(data);
+        return 'true';
+    });
 }

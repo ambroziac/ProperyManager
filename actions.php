@@ -75,6 +75,12 @@ if ( $model == 'combosel' ) {
     if ( $t == 'client' ) {
         echo getCombo( 'SELECT id,name from q_clienti where del=0 ;', 'id', 'name' );
     }
+    //client with invoices
+    if ( $t == 'clientI' ) {
+        echo getCombo( 'select DISTINCT id_client, client from q_sel_clientInvoice;', 'id_client', 'client' );
+    }
+    
+
     //furnizor
     if ( $t == 'furnizor' ) {
         echo getCombo( 'SELECT id,name from q_furnizori where del=0 ;', 'id', 'name' );

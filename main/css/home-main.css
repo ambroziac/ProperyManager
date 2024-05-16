@@ -11276,7 +11276,7 @@ footer.sticky-footer .copyright {
   line-height: 1;
   font-size: 0.8rem;
 }
-
+/* 
 body.sidebar-toggled footer.sticky-footer {
   width: 100%;
 }
@@ -11285,7 +11285,7 @@ body.sidebar-toggled footer.sticky-footer {
 
 .ui-jqdialog-content .FormElement {
   width: 90% !important;
-}
+} */
 
 .table-condensedd {
   font-size: 11px;
@@ -11301,3 +11301,5 @@ body.sidebar-toggled footer.sticky-footer {
 .redRowClass{
   background-color: #FFCCD5!important;
 }
+
+

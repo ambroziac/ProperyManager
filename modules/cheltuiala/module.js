@@ -147,10 +147,6 @@ var mygrid = jQuery("#list").jqGrid({
    // if (rd.aprobat ==0) { return  {"class": "yellowRowClass"};}
     if (rd.aprobat ==1) { return {"class": "greenRowClass"};}
     if (rd.aprobat ==="2") { return {"class": "redRowClass"};}
-
-    // if (rd.aprobat === "1") { 
-    //     return {"class": "myAltRowClass"};
-    // }
 }
 
 }).jqGrid('navGrid','#panel',

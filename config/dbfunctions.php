@@ -189,7 +189,7 @@ function insert_update_fld($table, $data, $fld = 'id') {
             $result = mysqli_query($db,$lsqlI);
             writeLog($table, $lsqlI);
             $r = 'I';
-            echo $lsqlI;
+            // echo $lsqlI;
         } else {
             $result = mysqli_query($db,$lsqlU);
             if (!$result) {
@@ -410,4 +410,21 @@ function minDate($s1,$s2){
     return  min($d1, $d2)->format('Y-m-d');
 }
 
+
+// get vatProc
+function getVatProc($id) {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
+    mysqli_select_db($db,$database) or die("Error conecting to db.");
+
+    $sql = " select cota from  list_tva where id=$id  limit 0,1";
+
+    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
+    $srez = 0;
+    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
+        $srez= $row['cota'];
+    }
+    mysqli_close($db);
+    return $srez;
+}
 ?>

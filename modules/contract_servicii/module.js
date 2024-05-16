@@ -90,9 +90,9 @@ var mygrid = jQuery("#list").jqGrid({
         {name:'id_moneda',index:'id_moneda',search: true,hidden: false,editable: true, editrules: {required: true},template:llmMoneda},
         {name:'id_tva',index:'id_tva',search: false, hidden: false, editable: true, editrules: {required: true},template:llmVAT},
         {name:'cota', index: 'cota', search: false,hidden: true, width: 80, align: "right", sorttype: "float",editable:false, formatter: "number",editrules: {required: true}},
-        {name:'contact_name',index:'contact_name', search: true,width:200, align:"center",editable:true,formoptions:{ label: "contact_name"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false}},
-        {name:'contact_email',index:'contact_email', search: true,width:200, align:"center",editable:true,formoptions:{ label: "contact_email"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false,email:true}},
-        {name:'contact_phone',index:'contact_phone', search: true,width:200, align:"center",editable:true,formoptions:{ label: "contact_phone"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false}},
+        {name:'contact_name',index:'contact_name', search: true,width:200, align:"center",editable:true,formoptions:{ label: "Contact Nume"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false}},
+        {name:'contact_email',index:'contact_email', search: true,width:200, align:"center",editable:true,formoptions:{ label: "Contact email"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false,email:true}},
+        {name:'contact_phone',index:'contact_phone', search: true,width:200, align:"center",editable:true,formoptions:{ label: "Contact Tel"+mandatorySuffix}, editoptions:{size:"50",maxlength:"250"},editrules:{required:false}},
         {name:'notes',index:'notes', search: true,width:200, align:"center",editable:true,formoptions:{ label: "Nota"+mandatorySuffix},editoptions: {rows:"2",cols:"50"},editrules:{required:true},edittype:"textarea", wrap:"on"},
 
        {name:'dell',index:'dell', search: false,hidden:false,width:50,template: "booleanCheckboxFa" }

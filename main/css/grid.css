@@ -1,0 +1,97 @@
+.selectDel {
+    display: inline-block!important;
+    width: 200px !important;
+        }
+		.form-control{display: table-cell}
+		.ui-pg-table .navtable .ui-corner-all {
+			border-radius: 0;
+		}
+.ui-jqgrid-pg-left {
+    width: 600px !important;
+}
+		.ui-pg-table>tbody>tr>.ui-pg-button>.ui-icon {
+			display: inline-block;
+			padding: 0;
+			width: 24px;
+			height: 24px;
+			line-height: 22px;
+			text-align: center;
+			position: static;
+			float: none;
+			margin: 0 2px!important;
+			color: grey;
+			border: 1px solid #CCC;
+			background-color: #FFF;
+			border-radius: 100%}
+		.ui-pg-table>tbody>tr>.ui-pg-button>.ui-icon:hover {
+			color: #699AB5;
+			border-color: #699AB5;
+		}
+		
+		.ui-jqgrid .ui-jqgrid-view {
+			z-index: auto;
+		}
+		.ui-jqgrid .ui-jqgrid-htable thead {
+			background-color: #EFF3F8;
+		}
+		.ui-jqgrid-view>.ui-jqgrid-titlebar {
+			height: 40px;
+			line-height: 24px;
+			color: #FFF;
+			background: #307ECC;
+			padding: 0;
+			font-size: 15px;
+		}
+		.ui-jqgrid .ui-jqgrid-labels {
+			border-bottom: none;
+			background: repeat-x #F2F2F2;
+			background-image: -webkit-linear-gradient(top, #F8F8F8 0, #ECECEC 100%);
+			background-image: -o-linear-gradient(top, #F8F8F8 0, #ECECEC 100%);
+			background-image: linear-gradient(to bottom, #F8F8F8 0, #ECECEC 100%);
+			filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fff8f8f8',  endColorstr='#ffececec',  GradientType=0);
+			padding: 0!important;
+			border-left: 1px solid #E1E1E1!important;
+		}
+
+		.ui-jqgrid .ui-jqgrid-htable thead {
+			background-color: #EFF3F8;
+		}
+		.ui-jqgrid .ui-jqgrid-htable th span.ui-jqgrid-resize {
+			height: 45px!important;
+		}
+		.ui-jqgrid .ui-jqgrid-htable th div {
+			padding-top: 12px;
+			padding-bottom: 12px;
+			overflow: visible;
+		}
+		.ui-jqgrid-hdiv .ui-jqgrid-htable {
+			border-top: 1px solid #E1E1E1;
+		}
+		.ui-jqgrid-titlebar {
+			position: relative;
+			top: 1px;
+			z-index: 1;
+		}
+
+
+
+		.ui-jqgrid .ui-jqgrid-labels th {
+			border-right: 1px solid #E1E1E1!important;
+			text-align: left!important;
+		}
+		.ui-jqgrid-labels th[id*="_cb"]:first-child>div {
+			padding-top: 0;
+			text-align: center!important;
+		}
+
+		.ui-jqgrid .ui-jqgrid-pager {
+			line-height: 15px;
+			height: 55px;
+			padding-top: 10px!important;
+			padding-bottom: 10px!important;
+			background-color: #EFF3F8!important;
+			border-bottom: 1px solid #E1E1E1!important;
+			border-top: 1px solid #E1E1E1!important;
+		}
+
+		
