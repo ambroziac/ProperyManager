@@ -8,6 +8,9 @@ var llmFurnizor={formoptions:{ label: "Furnizor"+mandatorySuffix}, width: 120, a
 var llmBuilding={formoptions:{ label: "Cladire"+mandatorySuffix},  width: 100, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=building&def=1"}};
 var llmVAT={formoptions:{ label: "TVA "+mandatorySuffix}, width: 100, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=tva&def=1"}};
 var llmMoneda={formoptions:{ label: "Moneda "+mandatorySuffix},  width: 80, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=moneda&def=1"}};
+// var llmMonedaDisabled={formoptions:{ label: "Moneda "+mandatorySuffix},  width: 80, align: "right",  edittype: "select",  editoptions: {dataUrl: urlactions + "?model=combosel&t=moneda&def=1"}, dataInit: function (element) {$(element).prop("disabled", true);}};
+var llmMonedaDisabled={formoptions:{ label: "Moneda "+mandatorySuffix},  width: 80, edittype: "select", editrules: {required: false, edithidden: true}, editoptions: {dataUrl: urlactions + "?model=combosel&t=moneda&def=1" , dataInit: function (element) {$(element).prop("disabled", true);}}};
+
 var llmDaNu={  width: 100, align: "right", edittype: "select",  formatter:'select', editoptions:{value:"0:Nu;1:Da"}};
 var llmDatePick={ width:100, align:"center",editoptions: { size: 20, maxlengh: 20, dataInit: function(element) {$(element).datepicker({dateFormat:'yy-mm-dd'})}}};
 var llmApproval={width: 100, align: "right",edittype:'select', formatter:'select', editoptions:{value:"0:Pending;1:Aprobat;2:Reject"},
@@ -16,7 +19,7 @@ cellattr: function(rowId, val, rawObject) {
     if (val==1) { return " bgcolor= 'lightgreen'";}
     if (val==2) { return " bgcolor= 'lightcoral'";}
 }};
-var llmPerioada={ width:100, align:"center",formoptions:{ label: "Perioada"+mandatorySuffix}, editoptions: { edithidden:false, size: 20, maxlengh: 20,          
+var llmPerioada={ width:200, align:"center",formoptions:{ label: "Perioada"+mandatorySuffix}, editoptions: { edithidden:false, size: 20, maxlengh: 20,          
     dataInit : function (elem) {
        $(elem).daterangepicker({ 
            locale: {
@@ -47,6 +50,8 @@ var llmDatePickerSearch={ width:100, align:"center", editoptions: { edithidden:f
        }
    }};
 
+
+   var llmInvoiceNotes= { search: false,width:400, align:"left",editable:true,formoptions:{ label: "Nota"},editoptions: {rows:"16",cols:"250"},editrules:{required:true},edittype:"textarea", wrap:"on", editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }};
 
 
 function create_daterange(myObj) {
@@ -248,6 +253,16 @@ function create_filter_del(myObj){
         </select>\
 '
     );   
+}
+
+function create_H1_text(myObj,text){
+    myObj.append('<h1>'+text+'</h1>');   
+}
+function create_H2_text(myObj,text){
+    myObj.append('<h2>'+text+'</h2>');   
+}
+function create_H3_text(myObj,text){
+    myObj.append('<h3>'+text+'</h3>');   
 }
 
 function create_filter_anulat(myObj){

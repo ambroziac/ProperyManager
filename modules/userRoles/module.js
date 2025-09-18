@@ -13,7 +13,7 @@ var mygrid = jQuery("#lreminder").jqGrid({
     colModel:[
         {name:'id',index:'id', width:15, hidden:true,editable:true, search: false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }},
         {name:'user',index:'user', width:100, align:"right",editable:true,summaryType:'count', summaryTpl : '{0} Total'},
-        {name:'pass',index:'Pass',width:100, sortable:false,editable: true},
+        {name:'pass',index:'Pass',width:100, sortable:false,editable: true, edittype: 'password'},
         {name:'email',index:'email', width:110,editable:true,hidden:false},
         {name:'phone',index:'phone', width:55,editable:true,hidden:false},
         {name:'tstamp',index:'tstamp',width:100, sortable:false,editable: false},

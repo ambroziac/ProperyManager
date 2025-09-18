@@ -12,11 +12,10 @@ jQuery("#list").jqGrid({
 	height:150, 
     autowidth: true, 
     datatype: "json",
-    colNames:['#',"Title","Contract","Start Date","Original Chirie surface","Original Chirie Parcare","Original Chirie <br> Alte surface","Ajustare %","N Chirie surface","N Chirie parcare","N Chirie Alte surface","Original Service charge","N service charge" ,"Data adaugare","Deleted" ],
+    colNames:['#',"Contract","Start Date","Original Chirie surface","Original Chirie Parcare","Original Chirie <br> Alte surface","Ajustare %","N Chirie surface","N Chirie parcare","N Chirie Alte surface","Original Service charge","N service charge" ,"Data adaugare","Deleted" ],
     colModel:[
         {name:'id',index:'id', width:100, hidden:false,editable:false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
-        {name:'id_contract',index:'id_contract', width:200, align:"center",editable:true,formoptions:{ label: "Nume contract"+mandatorySuffix}, editoptions:{size:"50",maxlength:"25"},editrules:{required:true}},
-        {name:'title',index:'title', width:200, align:"center",editable:true,formoptions:{ label: "Nume contract"+mandatorySuffix}, editoptions:{size:"50",maxlength:"25"},editrules:{required:true}},
+        {name:'id_contract',index:'id_contract', width:200, align:"left",editable:false,formoptions:{ label: "Nume contract"+mandatorySuffix}, editoptions:{size:"50",maxlength:"25"},editrules:{required:true}},
         {name:'date',index:'date',hidden:false, width:100, align:"center",editable:true, editoptions: { edithidden:false, size: 20, maxlengh: 20, dataInit: function(element) {$(element).datepicker({dateFormat:'yy-mm-dd'})}},   editrules: { required: true} },
         
         {name: 'old_chirie_surface', index: 'old_chirie_surface', hidden: false, width: 100, align: "right", sorttype: "integer",editable:true, formatter: "number"},

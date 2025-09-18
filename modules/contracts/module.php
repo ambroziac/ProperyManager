@@ -63,8 +63,11 @@ if ( $t == 1 ) {
 
         //connect
         if ( !$sidx ) $sidx = 1;
-        $db = mysqli_connect( $dbhost,$dbuser_ro, $dbpassword_ro)
-        or die( 'Connection Error: ' . mysqli_error( $db ) );
+        $db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+        if (!$db) {
+            die('Connection Error: ' . mysqli_connect_error());
+        }
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
         // calculate the number of rows for the query. We need this to paging the result

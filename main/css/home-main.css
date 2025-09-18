@@ -1594,16 +1594,16 @@ pre code {
 .table-success td,
 .table-success thead th,
 .table-success tbody + tbody {
-  border-color: #89e2c2;
+  border-color: #c7ebf1;
 }
 
 .table-hover .table-success:hover {
-  background-color: #aaebd3;
+  background-color: #90e3f1 !important;
 }
 
 .table-hover .table-success:hover > td,
 .table-hover .table-success:hover > th {
-  background-color: #aaebd3;
+  background-color: #90e3f1;
 }
 
 .table-info,
@@ -11300,6 +11300,15 @@ body.sidebar-toggled footer.sticky-footer {
 }
 .redRowClass{
   background-color: #FFCCD5!important;
+}
+.greenRowClass:hover > td,
+.greenRowClass:hover > th,
+.yellowRowClass:hover > td,
+.yellowRowClass:hover > th,
+.redRowClass:hover > td,
+.redRowClass:hover > th
+{
+  background-color: #cfcfd6;
 }
 
 

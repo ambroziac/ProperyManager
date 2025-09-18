@@ -30,25 +30,34 @@ if ($erp==1) {
 
    
 //Logout
-if ($t==1){
-if(!isset($_SESSION)) { session_start();}
-   unset($_SESSION['usr']);
-   unset($_SESSION['login']);
-   $usr ='-';
-   $pass ='-';
-            $_SESSION['login'] = 0;
-            $_SESSION['usr'] = '-';
-            $_SESSION['grp'] = '-';
-            $_SESSION['userid']=0;   
-            $_SESSION['id_company']=1;
+if ($t == 1) {
+    // Ensure the session is started
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    // Clear session variables
+    unset($_SESSION['usr']);
+    unset($_SESSION['login']);
+    $_SESSION['login'] = 0;
+    $_SESSION['usr'] = '-';
+    $_SESSION['grp'] = '-';
+    $_SESSION['userid'] = 0;
+    $_SESSION['id_company'] = 1;
+
+    // Completely destroy the session
     session_unset();
     session_destroy();
-    $_SESSION = array();
-    // if(!isset($_SESSION)) { session_start();} // reset session array
-    session_destroy();
-  echo "User logout..."; 
-  header( "refresh: 1; url=$LoginPage" );
+    $_SESSION = []; // Clear session array
+
+    // Notify the user and redirect
+    echo "User logout...";
+    
+    // Redirect with a 1-second delay to the login page
+    header("refresh: 1; url=$LoginPage");
+    exit; // Ensure the script stops execution after redirect
 }
+
 
 // die("cool");
 //start
@@ -68,23 +77,24 @@ if ($t == 0) {
     // echo gen_menu_h() ; die();
 
     // die(gen_menu_vt());
-    $ltpl_master = str_replace("{main}", gen_home_screen(), $ltpl_master);
-    $ltpl_master = str_replace("{logout}", $logoutlink, $ltpl_master);
-
-//    $ltpl_master = str_replace("{lmenu}", gen_menu_left(), $ltpl_master);
-//    $ltpl_master = str_replace("{usermenu}", gen_menu_user(), $ltpl_master);
-    $ltpl_master = str_replace("{username}", gen_userName(), $ltpl_master);
-    // $ltpl_master = str_replace("{avatar}", get_avatar(), $ltpl_master);
-    $ltpl_master = str_replace("{hmenu}", gen_menu_h(), $ltpl_master);
-    $ltpl_master = str_replace("{vtmenu}", gen_menu_vt(), $ltpl_master);
-    // $ltpl_master = str_replace("{company}", get_company(), $ltpl_master);
-    $ltpl_master = str_replace("{logo}", $sLogo , $ltpl_master);
-    // $ltpl_master = str_replace("{css}", $lcss , $ltpl_master);
-   
-    $ltpl_master = str_replace("{copyright}", $sCopyright , $ltpl_master);
-    $ltpl = str_replace( '{utlactions}', $urlactions, $ltpl );
-    $ltpl = str_replace( '{utlactions2}', $urlactionsNew, $ltpl );
-
+    $replacements = [
+        "{main}"      => gen_home_screen(),
+        "{logout}"    => $logoutlink,
+        "{username}"  => gen_userName(),
+        "{hmenu}"     => gen_menu_h(),
+        "{vtmenu}"    => gen_menu_vt(),
+        "{logo}"      => $sLogo,
+        "{copyright}" => $sCopyright
+    ];
+    
+    $ltpl_master = str_replace(array_keys($replacements), array_values($replacements), $ltpl_master);
+    
+    // $ltpl = str_replace(
+    //     ["{utlactions}", "{utlactions2}"], 
+    //     [$urlactions, $urlactionsNew], 
+    //     $ltpl
+    // );
+    
 
     
 //     echo $ltpl_master;
@@ -92,12 +102,7 @@ if ($t == 0) {
 // print "<pre>"; print_r($_SESSION); die;
     
    if(isset($_SESSION['form'])) {
-    // reload the last module
-//        $cumce="<script> jquery(\"#main\").load( \"".$_SESSION['form']."\" sphp+\"?erp=1\", function() {
-//        
-//    });</script>";
-//               $cumce="<script> jquery(\"#main\").load( \"".$_SESSION['form']."?erp=1\", function() {  });</script>";
-//         
+
         $cumce="<script> openmodule('modules/". trim( $_SESSION['form'])."/module.php',1) ;</script>";
    
         $ltpl_master = str_replace("{form}",$cumce, $ltpl_master);
@@ -199,7 +204,7 @@ function gen_menu_fav(){
     if(!isset($_SESSION)) { session_start();}
     $userid=$_SESSION['userid'];
     if (isset($_REQUEST['idmenu'])) {$idmenu=$_REQUEST['idmenu'];} else {$idmenu ='-';}
-    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .mysqli_error($db));
+    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) ;
     // select the database
     mysqli_select_db($db,$database) or die("Error conecting to db.");
     // select pt datele totale
@@ -230,7 +235,7 @@ if ($t == 7) {
     if(!isset($_SESSION)) { session_start();}
     $userid=$_SESSION['userid'];
     if (isset($_REQUEST['idmenu'])) {$idmenu=$_REQUEST['idmenu'];} else {$idmenu ='-';}
-    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .mysqli_error($db));
+    $db = mysqli_connect($dbhost, $dbuser, $dbpassword) ;
     // select the database
     mysqli_select_db($db,$database) or die("Error conecting to db.");
     // select pt datele totale
@@ -290,8 +295,7 @@ function gen_menu_h(){
     
 //echo $SQL; die;
     
-    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .
-        mysqli_error($db));
+    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) ;
     // select the database
     mysqli_select_db($db,$database) or die("Error conecting to db.");
     
@@ -417,8 +421,7 @@ function gen_menu_vt(){
      
  //echo $SQL; die;
      
-     $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .
-         mysqli_error($db));
+     $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) ;
      // select the database
      mysqli_select_db($db,$database) or die("Error conecting to db.");
      

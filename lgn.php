@@ -41,13 +41,13 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
         die( 'Database connection failed: ' . $conn->connect_error );
     }
     $usr = $conn->real_escape_string( $usr );
-    $pass = $pass ;
+    $pass = trim($pass) ;
 
     if ( !( strlen( trim( $usr ) )>3 and strlen( trim( $pass ) ) >3 ) ) {
         $sError = 'password too short' ;
     } else {
-        $SQL = "SELECT id,pass,user from users where del=0 and LCASE(user)='$usr' or LCASE(email)='$user' ";
-
+        $sfield= (isContain($usr,'@')==false)?'user':'email';
+        $SQL = "SELECT id,pass,user from users where del=0 and LCASE($sfield)='$usr' ";
         $stmt = $conn->query( $SQL );
 
         if ( $stmt === false ) {
@@ -56,11 +56,12 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 
             if ( $stmt->num_rows >= 1 ) {
                 $row = $stmt->fetch_assoc();
-                $rez = $row[ 'pass' ];
+                $rez = trim($row[ 'pass']);
                 $userid = $row[ 'id' ];
                 $stmt->free();
                 $conn->close();
-                // die( password_hash( $pass, PASSWORD_DEFAULT ) );
+                // echo $userid."<br>". $pass."<br>". $rez;
+                //  die( password_hash( $pass, PASSWORD_DEFAULT ) );
                 if ( password_verify( $pass, $rez ) ) {
                     // set session user
                     $_SESSION[ 'userid' ] = $userid;
@@ -89,6 +90,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 <script src = 'js/library/jquery.js'></script>
 <link href = '//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css' rel = 'stylesheet'>
 <script src = '//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js'></script>
+<link href="main/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+<link href="main/css/home-main.css?{sid}" rel="stylesheet">
 
 <style>
 .form-signin
@@ -182,8 +185,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 <h1 class = 'text-center login-title'>
 </h1>
 <div class = 'account-wall'>
-<img class = 'profile-img' src = '<?php echo $sLogo ?>'
-alt = ''>
+<img class = 'profile-img' src = '<?php echo $sLogo ?>' 
+alt="" style="width: 150px;">
 <?php echo $sError;
 ?>
 <form class = 'form-signin' method = 'post'>

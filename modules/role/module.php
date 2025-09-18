@@ -99,6 +99,7 @@ if ( $t == 1 ) {
         $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.'.mysqli_error( $db ) );
 
         // constructing a JSON
+        $responce = new stdClass();
         $responce->page = $page;
         $responce->total = $total_pages;
         $responce->records = $count;
@@ -220,6 +221,7 @@ if ( $t == 2 ) {
         $result = mysqli_query( $db, $SQL ) or die( 'Couldn t execute query.'.mysqli_error( $db ) );
 
         // constructing a JSON
+        $responce = new stdClass();
         $responce->page = $page;
         $responce->total = $total_pages;
         $responce->records = $count;

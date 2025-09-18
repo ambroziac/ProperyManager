@@ -38,8 +38,8 @@ jQuery("#list").jqGrid({
 
 
 jQuery("#list").jqGrid('navGrid','#panel',{del:true,add:true,edit:true, view:true,search:false}, //butoane
-	  {reloadAfterSubmit:false,checkOnSubmit:true, jqModal:true,viewPagerButtons:false,  closeOnEscape:true, closeAfterEdit:true,editCaption: "Editare Date Camion", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500}, // edit
-	  {reloadAfterSubmit:true, jqModal:true,viewPagerButtons:false, closeOnEscape:true, width: 400,clearAfterAdd:true,closeAfterAdd:true, viewPagerButtons:false,addCaption: "Editeaza Date Camion", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500 }  , //add
+	  {reloadAfterSubmit:false,checkOnSubmit:true, jqModal:true,viewPagerButtons:false,  closeOnEscape:true, closeAfterEdit:true,editCaption: "Editare", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500}, // edit
+	  {reloadAfterSubmit:true, jqModal:true,viewPagerButtons:false, closeOnEscape:true, width: 400,clearAfterAdd:true,closeAfterAdd:true, viewPagerButtons:false,addCaption: "Editeaza", bottominfo:"Campurile marcate cu (*) sunt obligatorii" , width: 500 }  , //add
 	  {reloadAfterSubmit:false,jqModal:true, closeOnEscape:true,viewPagerButtons:false}, //del
 	  {jqModal:true,closeOnEscape:true},  //search
 	  {jqModal:true,closeOnEscape:true, width: 500} // view options

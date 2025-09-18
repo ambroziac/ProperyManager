@@ -48,8 +48,24 @@ if (!(strlen(trim($usr))>3 and strlen(trim($pass)) >3)) {die("password too short
 
             echo "Validation ok!";
            $aff= runQueryAffected("INSERT INTO `llm_fwips` (`del`, `ip`, `comment`,  `autoTool`,`user_id`) VALUES ( '0', '{$_REQUEST['ips']}', 'automatic tool',  '1',$userid);");
-           if ($aff==0) {die("<h1>REJECT!!!</h1>");} 
-           else {die("<h1>Welcome</h1>");}
+           if ($aff==0) {
+            
+            die("<h1>REJECT!!!</h1>");} 
+
+           else {
+                            // Get the current URL
+                $currentUrl = "https://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+
+                // Remove everything from the last '/' to the end
+                $redirectUrl = preg_replace("/\/[^\/]*$/", "", $currentUrl);
+
+                // Perform the redirection
+                header("Location: $redirectUrl", true, 301);
+                exit(); // Ensure no further code execution
+
+            
+            
+            die("<h1>Welcome</h1>");}
         }
         else {die ("Invalid password");}
         } else {die("ERROR");}

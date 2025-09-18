@@ -45,15 +45,24 @@ function getConditionCheltuiala(id) {
 
 function previsionat(id) {
         if (id==0) {
-        // ne previsioant
-        $("#tr_id_contractApa").show();
-        $("#tr_id_contractEle").hide();
+        let rowA = $("#tr_id_contractApa");
+        let rowE = $("#tr_id_contractEle");
+        rowA.css("display", "table-row");
+        rowE.css("display", "none");
+        rowA.css("visibility", "visible").find("td").css("visibility", "visible");
+        rowE.css("visibility", "hidden").find("td").css("visibility", "hidden");
+        
+        
         }
         if (id==1) {
-        // previsionat
-        $("#tr_id_contractApa").hide();
-        $("#tr_id_contractEle").show();     
-        }
+        let rowE = $("#tr_id_contractApa");
+        let rowA = $("#tr_id_contractEle");
+        rowA.css("visibility", "visible").find("td").css("visibility", "visible");
+        rowE.css("visibility", "hidden").find("td").css("visibility", "hidden");
+        rowA.css("display", "table-row");
+        rowE.css("display", "none");
+
+    }
         
    
 }
@@ -64,10 +73,10 @@ var mygrid = jQuery("#list").jqGrid({
 	height:450, 
     autowidth: true, 
     datatype: "json",
-    colNames:['#',"Tip Cheltuiala","Contract","Contract","Contor","Perioada","Perioada zile","Anulata" ],
+    colNames:['#',"Tip Cheltuiala","Contract A","Contract E","Contract","Contor","Perioada","Perioada zile","Anulata" ],
     colModel:[
         {name:'id',index:'id', width:50, hidden:false,editable:false, editrules:{required:false, edithidden:true}, editoptions:{ dataInit: function(element) { $(element).attr("readonly", "readonly"); } }}, 
-        {name:'tip',index:'tip', search: true,width:200, align:"center",editable:true,formoptions:{ label: "Tip"+mandatorySuffix}, editrules:{required:true},width: 100, align: "right", edittype: "select", formatter:'select',  editoptions:{value:"0:Apa;1:electricitate",
+        {name:'tip',index:'tip', search: true,width:200, align:"left",editable:true,formoptions:{ label: "Tip"+mandatorySuffix}, editrules:{required:true},width: 100, align: "right", edittype: "select", formatter:'select',  editoptions:{value:"0:Apa;1:electricitate",
         dataInit: function (elem) {
                         setTimeout(function () {
                             var vv = $(elem).val(); //console.log(vv);
@@ -81,8 +90,9 @@ var mygrid = jQuery("#list").jqGrid({
                                 previsionat(v);
                             }
                         }]}},
-        {name:'id_contractApa',index:'id_contractApa',search: true,hidden: false, editable: true,  editrules: {required: true}, template:llmContractApa},
-        {name:'id_contractEle',index:'id_contractEle',search: true,hidden: false, editable: true,  editrules: {required: true}, template:llmContractEle},
+        {name:'id_contractApa',index:'id_contractApa',search: true,hidden: true, editable: true,  editrules: {required: true}, template:llmContractApa},
+        {name:'id_contractEle',index:'id_contractEle',search: true,hidden: true, editable: true,  editrules: {required: true}, template:llmContractEle},
+        {name:'contract',index:'contract',search: true,hidden: false, editable: false, width: 280, align: "left"},
 
         {name:'contor', index: 'contor', search: true,hidden: false, width: 80, align: "right", sorttype: "integer",editable:true, formatter: "number",formoptions:{ label: "Contor"+mandatorySuffix},editrules: {required: true}},
 

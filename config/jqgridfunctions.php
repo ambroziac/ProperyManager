@@ -5,55 +5,122 @@
 * @copyright 2024
 */
 
-function getCombo( $ssql, $sid = 'id', $snume = 'nume', $idname = '' ) {
+// function getCombo( $ssql, $sid = 'id', $snume = 'nume', $idname = '' ) {
+//     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+
+//     $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
+//     mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
+
+//     $result = mysqli_query( $db, $ssql ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
+//     $srez = "";
+//     while ( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
+//         $srez = $srez . "<option value='" . $row[ $sid ] . "'>" . $row[ $snume ] . '</option> ';
+//     }
+//     $srez = '<select >' . $srez . '</select>';
+//     mysqli_close( $db );
+//     return $srez;
+// }
+
+function getCombo(string $ssql, string $sid = 'id', string $snume = 'nume', string $idname = ''): string {
     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-
-    $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
-    mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
-
-    $result = mysqli_query( $db, $ssql ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
     $srez = "";
-    while ( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
-        $srez = $srez . "<option value='" . $row[ $sid ] . "'>" . $row[ $snume ] . '</option> ';
-    }
-    $srez = '<select >' . $srez . '</select>';
-    mysqli_close( $db );
-    return $srez;
-}
 
+    try {
+        // Database connection parameters (ensure these are properly defined)
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Enable exceptions
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC // Fetch as associative array
+        ]);
 
-function getComboNimic( $ssql, $sid = 'id', $snume = 'nume', $idname = '' ) {
-    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-
-    $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
-    mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
-
-    $result = mysqli_query( $db, $ssql ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
-    $srez = "<option value='0'>-nimic-</option> ";
-    while ( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
-        $srez = $srez . "<option value='" . $row[ $sid ] . "'>" . $row[ $snume ] . '</option> ';
-    }
-    $srez = '<select >' . $srez . '</select>';
-    mysqli_close( $db );
-    return $srez;
-}
-
-function getFieldVal($ssql, $sfield) {
-    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-
-    $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
-
-    $result = mysqli_query($db,$ssql) or die("Couldn t execute query." .  mysqli_error($db));
-    $srez = "";
-    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
-        if (strlen($rez) > 0) {
-            $srez = $srez . '-';
+        // Execute query
+        $stmt = $pdo->query($ssql);
+        
+        while ($row = $stmt->fetch()) {
+            $srez .= "<option value='" . htmlspecialchars($row[$sid]) . "'>" . htmlspecialchars($row[$snume]) . "</option> ";
         }
-        $srez = $srez . $row[$sfield];
+
+        $selectId = $idname ? "id='$idname'" : "";
+        $srez = "<select $selectId>$srez</select>";
+
+    } catch (PDOException $e) {
+        die("Database error: " . $e->getMessage());
     }
 
-    mysqli_close($db);
+    return $srez;
+}
+
+
+// function getComboNimic( $ssql, $sid = 'id', $snume = 'nume', $idname = '' ) {
+//     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+
+//     $db = mysqli_connect( $dbhost, $dbuser_ro, $dbpassword_ro ) or die( 'Connection Error: ' .  mysqli_error( $db ) );
+//     mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
+
+//     $result = mysqli_query( $db, $ssql ) or die( 'Couldn t execute query.' .  mysqli_error( $db ) );
+//     $srez = "<option value='0'>-nimic-</option> ";
+//     while ( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
+//         $srez = $srez . "<option value='" . $row[ $sid ] . "'>" . $row[ $snume ] . '</option> ';
+//     }
+//     $srez = '<select >' . $srez . '</select>';
+//     mysqli_close( $db );
+//     return $srez;
+// }
+function getComboNimic(string $ssql, string $sid = 'id', string $snume = 'nume', string $idname = ''): string {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    
+    $srez = "<option value='0'>-nimic-</option> ";
+
+    try {
+        // Database connection with PDO
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Enable exceptions
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC // Fetch as associative array
+        ]);
+
+        // Execute query
+        $stmt = $pdo->query($ssql);
+        
+        while ($row = $stmt->fetch()) {
+            $srez .= "<option value='" . htmlspecialchars($row[$sid]) . "'>" . htmlspecialchars($row[$snume]) . "</option> ";
+        }
+
+        $selectId = $idname ? "id='$idname'" : "";
+        $srez = "<select $selectId>$srez</select>";
+
+    } catch (PDOException $e) {
+        die("Database error: " . $e->getMessage());
+    }
+
+    return $srez;
+}
+
+
+
+function getFieldVal(string $ssql, string $sfield): string {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+    $srez = "";
+
+    try {
+        // Database connection parameters (ensure these are properly defined)
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Enable exceptions
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC // Fetch as associative array
+        ]);
+
+        // Execute the query
+        $stmt = $pdo->query($ssql);
+        
+        while ($row = $stmt->fetch()) {
+            $srez .= ($srez ? '-' : '') . ($row[$sfield] ?? '');
+        }
+
+    } catch (PDOException $e) {
+        die("Database error: " . $e->getMessage());
+    }
+
     return $srez;
 }
 

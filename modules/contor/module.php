@@ -7,7 +7,7 @@
 
 include ( '../../config/config.php' );
 $local_edit_table = 'masuratori_contor';
-$local_view_table = 'masuratori_contor';
+$local_view_table = 'q_masuratori_contor';
 
 
 $method = $_SERVER[ 'REQUEST_METHOD' ];
@@ -62,8 +62,11 @@ if ( $t == 1 ) {
 
         //connect
         if ( !$sidx ) $sidx = 1;
-        $db = mysqli_connect( $dbhost,$dbuser_ro, $dbpassword_ro)
-        or die( 'Connection Error: ' . mysqli_error( $db ) );
+        $db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+        if (!$db) {
+            die('Connection Error: ' . mysqli_connect_error());
+        }
         mysqli_select_db( $db, $database ) or die( 'Error conecting to db.' );
 
         // calculate the number of rows for the query. We need this to paging the result
@@ -95,7 +98,7 @@ if ( $t == 1 ) {
         $i = 0;
         while( $row = mysqli_fetch_array( $result, MYSQLI_BOTH ) ) {
             $responce->rows[ $i ][ 'id' ] = $row[ 'id' ];
-            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ],$row[ 'tip' ], $row[ 'id_contract' ], $row[ 'id_contract' ],  $row[ 'contor'], $row[ 'data_start'].' - '. $row[ 'data_end'], $row[ 'perioada_days'], $row[ 'del' ] );
+            $responce->rows[ $i ][ 'cell' ] = array( $row[ 'id' ],$row[ 'tip' ], $row[ 'id_contract' ], $row[ 'id_contract' ], $row[ 'contract' ],  $row[ 'contor'], $row[ 'data_start'].' - '. $row[ 'data_end'], $row[ 'perioada_days'], $row[ 'del' ] );
             $i++;
         }
         // return the formated data

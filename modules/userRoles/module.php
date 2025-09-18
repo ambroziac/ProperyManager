@@ -52,8 +52,11 @@ $sGenWhere= build_sql_whereLike($aparam);
 if (strlen($sGenWhere)>0) {$sGenWhere=' and '.$sGenWhere;}
 //connect
 if(!$sidx) $sidx =1;
-$db = mysqli_connect($dbhost, $dbuser, $dbpassword)
-or die("Connection Error: " . mysqli_error($db ));
+$db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+if (!$db) {
+    die('Connection Error: ' . mysqli_connect_error());
+}
 mysqli_select_db($db ,$database) or die("Error conecting to db.");
 
 // calculate the number of rows for the query. We need this to paging the result
@@ -73,7 +76,7 @@ $start = $limit*$page - $limit; // do not put $limit*($page - 1)
 if($start <0) $start = 0;
 
 
-
+$where_usr=$where_usr??'';
 $SQL = "select  * from users 
   where del = 0 $where_usr $sGenWhere
   ORDER BY  $sidx $sord LIMIT $start , $limit";
@@ -111,16 +114,19 @@ $oper = $_REQUEST['oper'];
 if ($oper=='edit')
 {
         $ldataArray=$_REQUEST;
-        $ldataArray['pass']= password_hash( trim($_REQUEST['pass']), PASSWORD_DEFAULT  );
+        $ldataArray['pass']= password_hash( trim($_REQUEST['pass']),PASSWORD_BCRYPT);// PASSWORD_DEFAULT  );
+        // echo($ldataArray['pass']);
         $SQLi = build_sql_insert($localtable, $ldataArray);
         $SQLu = build_sql_update_id($localtable, $ldataArray);
+        // echo $SQLi;
+        // echo $SQLu;
         echo insert_update_id($localtable, build_array_with_id( $ldataArray));
 }// edit
-
+;
 if ($oper=='add')
 {
         $ldataArray=$_REQUEST;
-        $ldataArray['pass']= trim(password_hash( $_REQUEST['pass']));
+        $ldataArray['pass']= password_hash( trim($_REQUEST['pass']),PASSWORD_BCRYPT);
         $SQLi = build_sql_insert($localtable, $ldataArray);
         $SQLu = build_sql_update_id($localtable, $ldataArray);
     echo insert_update_id($localtable, build_array_with_id( $ldataArray));
@@ -143,7 +149,12 @@ if ($t == 7)
 {
  //
  $id = $_REQUEST['id'];
-		$db = mysqli_connect($dbhost, $dbuser, $dbpassword)	or die("Connection Error: " . mysqli_error($db ));
+		// $db = mysqli_connect($dbhost, $dbuser, $dbpassword)	or die("Connection Error: " . mysqli_error($db ));
+        $db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+if (!$db) {
+    die('Connection Error: ' . mysqli_connect_error());
+}
 		mysqli_select_db($db ,$database) or die("Error conecting to db.");
         $SQL = "select 
         (select id_user from llm_q_role_user where  llm_q_role_user.id_role_h = llm_q_role_h.id and id_user=$id ) as id_user,
@@ -178,7 +189,11 @@ if ($t == 77)
 {
  //
  $id = $_REQUEST['id'];
-		$db = mysqli_connect($dbhost, $dbuser, $dbpassword)	or die("Connection Error: " . mysqli_error($db ));
+       $db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+if (!$db) {
+    die('Connection Error: ' . mysqli_connect_error());
+}
 		mysqli_select_db($db ,$database) or die("Error conecting to db.");
         $SQL ="select id,
         name,
@@ -227,8 +242,12 @@ echo $scompany;
      $auseri = explode(" ", $suseri);
      // delete all alocated users
      // add new one
-     
-		$db = mysqli_connect($dbhost, $dbuser, $dbpassword)	or die("Connection Error: " . mysqli_error($db ));
+    
+        $db = mysqli_connect($dbhost, $dbuser, $dbpassword);
+
+if (!$db) {
+    die('Connection Error: ' . mysqli_connect_error());
+}
 		mysqli_select_db($db ,$database) or die("Error conecting to db.");
 
         $ssql="delete from $tbl where $dfld=$id";

@@ -84,7 +84,7 @@ function insert_update_id($table, $data) {
     $db = mysqli_connect($dbhost, $dbuser, $dbpassword) or die("Connection Error: " .  mysqli_error($db));
     mysqli_select_db($db,$database) or die("Error conecting to db.");
     $r = '';
-    if ($data['id'] != '') {
+    if ($data['id'] != '' and $data['id'] != '_empty' ) {
         $result = mysqli_query($db,$lsqlS);
         //if (mysqli_affected_rows()==0) {
         if (mysqli_num_rows($result) == 0) {
@@ -115,7 +115,7 @@ function insert_update_id($table, $data) {
         $r = mysqli_insert_id($db);
         writeLog($table, $lsqlI);
     }
-    echo $lsqli;
+    // echo $lsqlI;
     return $r;
 }
 
@@ -232,12 +232,23 @@ function build_sql_insert_fld($table, $data, $fld) {
     return($sql);
 }
 
-function build_sql_update_fld($table, $data, $fld) {
-    $where = "$fld='" . $data[$fld] . "'";
-    unset($data['id']);
-    return (build_sql_update($table, $data, $where));
-}
+// function build_sql_update_fld($table, $data, $fld) {
+//     $where = "$fld='" . $data[$fld] . "'";
+//     unset($data['id']);
+//     return (build_sql_update($table, $data, $where));
+// }
 
+function build_sql_update_fld(string $table, array $data, string $fld): string 
+{
+    $where = sprintf("%s='%s'", $fld, $data[$fld] ?? '');
+
+    // Check if 'id' exists before unsetting
+    if (array_key_exists('id', $data)) {
+        unset($data['id']);
+    }
+
+    return build_sql_update($table, $data, $where);
+}
 function build_sql_select_fld($table, $data, $fld = 'id') {
     return ("select id from $table where $fld='" . $data[$fld] . "'");
 }
@@ -363,40 +374,103 @@ function getBuildingSurf($id,&$d1,&$d2,&$d3) {
     return $srez;
 }
 
-// get cheltuiala approval type
+// Get cheltuiala approval type using PDO
 function getApprovalType($id) {
     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
 
-    $sql = " select approval_type from  list_expense_type where id=$id  limit 0,1";
+    try {
+        // Establish PDO connection
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]);
 
-    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
-    $srez = 0;
-    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
-        $srez= $row['approval_type'];
+        // Prepare SQL query with parameter binding
+        $sql = "SELECT approval_type FROM list_expense_type WHERE id = :id LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Fetch the result
+        $result = $stmt->fetch();
+        return $result ? $result['approval_type'] : 0;
+
+    } catch (PDOException $e) {
+        // Handle error gracefully
+        die("Database error: " . $e->getMessage());
     }
-    mysqli_close($db);
-    return $srez;
 }
 
-// get approvel permission user
+
+// Get approval approval type using PDO
+function getApprovalAType($id) {
+    global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
+
+    try {
+        // Establish PDO connection
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]);
+
+        // Prepare SQL query with parameter binding
+        $sql = "SELECT tip_approval FROM approvals WHERE id = :id LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Fetch the result
+        $result = $stmt->fetch();
+        return $result ? $result['tip_approval'] : 0;
+
+    } catch (PDOException $e) {
+        // Handle error gracefully
+        die("Database error: " . $e->getMessage());
+    }
+}
+
+
+// Get approval permission using PDO
 function getApprovalPermission($id) {
     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
 
-    $sql = " select * from  llm_q_user_menu where id_user=$id and id_menu_item=65 limit 0,1";
+    try {
+        // Establish PDO connection
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]);
 
-    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
-    $srez = 0;
-    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
-        if ($row['opt1']==1) {$srez=1;}
-        if ($row['opt2']==1) {$srez=2;}
+        // Prepare SQL query with parameter binding
+        $sql = "SELECT opt1, opt2 FROM llm_q_user_menu WHERE id_user = :id AND id_menu_item = 65 LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Initialize default result
+        $srez = 0;
+
+        // Fetch result and determine permission
+        if ($row = $stmt->fetch()) {
+            if ($row['opt1'] == 1) {
+                $srez = 1;
+            }
+            if ($row['opt2'] == 1) {
+                $srez = 2;
+            }
+        }
+
+        return $srez;
+
+    } catch (PDOException $e) {
+        // Handle database errors gracefully
+        die("Database error: " . $e->getMessage());
     }
-    mysqli_close($db);
-    return $srez;
 }
+
 
 
 function maxDate($s1,$s2){
@@ -411,20 +485,32 @@ function minDate($s1,$s2){
 }
 
 
-// get vatProc
+// Get VAT percentage using PDO
 function getVatProc($id) {
     global $dbhost, $dbuser_ro, $dbpassword_ro, $database;
-    $db = mysqli_connect($dbhost, $dbuser_ro, $dbpassword_ro) or die("Connection Error: " .  mysqli_error($db));
-    mysqli_select_db($db,$database) or die("Error conecting to db.");
 
-    $sql = " select cota from  list_tva where id=$id  limit 0,1";
+    try {
+        // Establish PDO connection
+        $dsn = "mysql:host=$dbhost;dbname=$database;charset=utf8mb4";
+        $pdo = new PDO($dsn, $dbuser_ro, $dbpassword_ro, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]);
 
-    $result = mysqli_query($db,$sql) or die("Couldn t execute query." .  mysqli_error($db));
-    $srez = 0;
-    while ($row = mysqli_fetch_array($result, MYSQLI_BOTH)) {
-        $srez= $row['cota'];
+        // Prepare and execute query with parameter binding
+        $sql = "SELECT cota FROM list_tva WHERE id = :id LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Fetch the VAT percentage
+        $row = $stmt->fetch();
+        return $row ? $row['cota'] : 0;
+
+    } catch (PDOException $e) {
+        // Handle errors gracefully
+        die("Database error: " . $e->getMessage());
     }
-    mysqli_close($db);
-    return $srez;
 }
+
 ?>
